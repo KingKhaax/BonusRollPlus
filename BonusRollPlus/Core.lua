@@ -1912,7 +1912,8 @@ local function TooltipLevel(tip, data)
     if added and tip.Show then tip:Show() end
 end
 
-local CHAT_EVENTS = { "CHAT_MSG_LOOT", "CHAT_MSG_PARTY", "CHAT_MSG_PARTY_LEADER", "CHAT_MSG_RAID", "CHAT_MSG_RAID_LEADER", "CHAT_MSG_SAY", "CHAT_MSG_GUILD" }
+local CHAT_EVENTS = { "CHAT_MSG_LOOT", "CHAT_MSG_PARTY", "CHAT_MSG_PARTY_LEADER", "CHAT_MSG_RAID", "CHAT_MSG_RAID_LEADER", "CHAT_MSG_SAY", "CHAT_MSG_YELL", "CHAT_MSG_EMOTE", "CHAT_MSG_GUILD", "CHAT_MSG_OFFICER",
+    "CHAT_MSG_INSTANCE_CHAT", "CHAT_MSG_INSTANCE_CHAT_LEADER", "CHAT_MSG_WHISPER", "CHAT_MSG_WHISPER_INFORM", "CHAT_MSG_CHANNEL" }
 
 local function ChatLevel(_, _, msg, ...)
     if not (db and db.chatIlvl) or type(msg) ~= "string" then return false end
@@ -1920,7 +1921,11 @@ local function ChatLevel(_, _, msg, ...)
         if name:find("^%(%d+%)") then return nil end
         if not IsGear(l) then return nil end
         local ilvl = ItemMeta(l)
-        if not ilvl then return nil end
+        if not ilvl then
+            local id = tonumber(l:match("item:(%d+)"))
+            if id and C_Item and C_Item.RequestLoadItemDataByID then pcall(C_Item.RequestLoadItemDataByID, id) end
+            return nil
+        end
         return "|H" .. l .. "|h[(" .. ilvl .. ") " .. name .. "]|h"
     end)
     if not ok then return false end
