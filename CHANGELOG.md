@@ -2,6 +2,7 @@
 
 ## Pendiente (sin publicar)
 
+- Lista de tiradas: desde 5 jugadores (objetos de banda o mazmorras grandes) muestra 5 filas y una barra lateral a la derecha; se baja y se sube arrastrando la barra o con la rueda del ratón.
 - Lista de tiradas: el título resume en vivo cuántos eligieron cada opción (dado, moneda, pasar) y cuántos están eligiendo; los que aún no han elegido muestran "eligiendo"; al repartirse el objeto el título pasa a "✓ Nombre gana 87".
 
 ## 0.10.0

@@ -77,6 +77,20 @@ handler(self, "START_LOOT_ROLL", 7, 45000)
 local link = "|cff0070dd|Hitem:2000::::::::|h[Elder Headpiece]|h|r"
 handler(self, "CHAT_MSG_LOOT", "Brannlor has selected Need for: " .. link)
 handler(self, "CHAT_MSG_LOOT", "Need Roll - 91 for " .. link .. " by Brannlor")
+for n = 1, 8 do handler(self, "CHAT_MSG_LOOT", "Player" .. n .. " has selected Need for: " .. link) end
+local wheeled = 0
+for obj, sc in pairs(scripts) do
+    if sc.OnMouseWheel and obj.total and obj.total > 5 then
+        sc.OnMouseWheel(obj, -1); sc.OnMouseWheel(obj, -1); sc.OnMouseWheel(obj, -1)
+        assert(obj.offset == 3, "wheel down scrolls the list, got " .. tostring(obj.offset))
+        for _ = 1, 40 do sc.OnMouseWheel(obj, -1) end
+        assert(obj.offset == obj.total - 5, "the list stops at the last row")
+        for _ = 1, 60 do sc.OnMouseWheel(obj, 1) end
+        assert(obj.offset == 0, "the list stops at the first row")
+        wheeled = wheeled + 1
+    end
+end
+assert(wheeled >= 1, "the rolls list scrolls with the mouse wheel when it has more than 5 players")
 _G.Enum = { EncounterLootDropRollState = { NeedMainSpec = 0, NeedOffSpec = 1, Transmog = 2, Greed = 3, NoRoll = 4, Pass = 5 } }
 local dropInfo = { itemHyperlink = link, rollInfos = {
     { playerName = "Zed-Realm", state = 3, roll = 44, isWinner = false },

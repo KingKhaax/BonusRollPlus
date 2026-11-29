@@ -667,10 +667,46 @@ function Release(f)
     UpdateEndBtn()
 end
 
+local PANEL_ROWS = 5
+
 local function RefreshPanel(f)
     local p = f.panel
     local P = f.theme.panel
     if not f.entries then return end
+    if not p.scripted then
+        p.scripted = true
+        p.offset = 0
+        p:EnableMouseWheel(true)
+        p:SetScript("OnMouseWheel", function(self, delta)
+            if (self.total or 0) > PANEL_ROWS then
+                self.offset = (self.offset or 0) - delta
+                RefreshPanel(f)
+            end
+        end)
+        p.track = Tex(p, "ARTWORK", 1, 1, 1, 0.12)
+        p.bar = CreateFrame("Button", nil, p)
+        p.bar:SetWidth(8)
+        p.bar:SetPoint("TOPRIGHT", p, "TOPRIGHT", -3, -38)
+        p.thumb = Tex(p.bar, "OVERLAY", 1, 1, 1, 0.5)
+        p.thumb:SetPoint("LEFT", p.bar, "LEFT", 1, 0)
+        p.thumb:SetPoint("RIGHT", p.bar, "RIGHT", -1, 0)
+        p.bar:SetScript("OnMouseDown", function() p.drag = true end)
+        p.bar:SetScript("OnMouseUp", function() p.drag = false end)
+        p.bar:SetScript("OnUpdate", function()
+            if not p.drag then return end
+            if IsMouseButtonDown and not IsMouseButtonDown("LeftButton") then p.drag = false return end
+            local _, cy = GetCursorPosition()
+            local top = p.bar:GetTop()
+            if not (cy and top and (p.total or 0) > PANEL_ROWS) then return end
+            local frac = (top - cy / p.bar:GetEffectiveScale()) / math.max(1, p.trackH or 1)
+            frac = math.max(0, math.min(1, frac))
+            local new = math.floor(frac * (p.total - PANEL_ROWS) + 0.5)
+            if new ~= p.offset then
+                p.offset = new
+                RefreshPanel(f)
+            end
+        end)
+    end
     local list = {}
     for name, e in pairs(f.entries) do list[#list + 1] = { name = name, kind = e.kind, value = e.value, won = e.won } end
     if f.lastNames then
@@ -710,10 +746,14 @@ local function RefreshPanel(f)
     else
         p.title:SetText(L.TITLE)
     end
-    local shown = math.min(#list, 12)
+    local total = #list
+    p.total = total
+    local shown = math.min(total, PANEL_ROWS)
+    p.offset = math.max(0, math.min(p.offset or 0, total - PANEL_ROWS))
+    local offset = p.offset
     local ir, ig, ib = Hex(P.ink)
     local hr, hg, hb = Hex(P.hi)
-    for i = 1, 12 do
+    for i = 1, PANEL_ROWS do
         local row = p.rows[i]
         if not row then
             local y = -38 - (i - 1) * 19
@@ -743,7 +783,7 @@ local function RefreshPanel(f)
             row.lead:SetPoint("RIGHT", row.num, "LEFT", -4, 0)
             p.rows[i] = row
         end
-        local e = list[i]
+        local e = list[i + offset]
         if e and i <= shown then
             SetKindIcon(row.icon, KIND[e.kind] or KIND.wait)
             row.icon:SetDesaturated(e.kind == "wait" or e.kind == "pass")
@@ -779,6 +819,24 @@ local function RefreshPanel(f)
         end
     end
     p:SetHeight(46 + math.max(shown, 1) * 19)
+    local trackH = math.max(shown, 1) * 19
+    p.trackH = trackH
+    if total > PANEL_ROWS then
+        local thumbH = math.max(14, trackH * PANEL_ROWS / total)
+        p.bar:SetHeight(trackH)
+        p.track:ClearAllPoints()
+        p.track:SetPoint("TOPLEFT", p.bar, "TOPLEFT", 3, 0)
+        p.track:SetPoint("BOTTOMRIGHT", p.bar, "BOTTOMRIGHT", -3, 0)
+        p.thumb:SetHeight(thumbH)
+        p.thumb:ClearAllPoints()
+        p.thumb:SetPoint("TOPLEFT", p.bar, "TOPLEFT", 1, -(trackH - thumbH) * offset / (total - PANEL_ROWS))
+        p.thumb:SetPoint("TOPRIGHT", p.bar, "TOPRIGHT", -1, -(trackH - thumbH) * offset / (total - PANEL_ROWS))
+        p.track:Show()
+        p.bar:Show()
+    else
+        p.track:Hide()
+        p.bar:Hide()
+    end
 end
 
 local function AddEntry(f, name, kind, value)
@@ -986,6 +1044,7 @@ local function BuildPanel(f, T)
     p.title:SetTextColor(Hex(P.title))
     p.title:SetText(L.TITLE)
     p.rows = {}
+    p.scripted, p.offset, p.total, p.drag, p.trackH = false, 0, 0, false, 0
     return p
 end
 
@@ -1360,6 +1419,7 @@ local function Setup(f, data)
         btn:Paint(ok and true or false)
     end
     f.panel:SetShown(db.showRolls)
+    f.panel.offset = 0
     for _, row in ipairs(f.panel.rows) do
         row.icon:Hide()
         row.dot:Hide()
