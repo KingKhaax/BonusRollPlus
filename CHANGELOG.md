@@ -1,5 +1,9 @@
 # Cambios
 
+## Pendiente (sin publicar)
+
+- Lista de tiradas: el título resume en vivo cuántos eligieron cada opción (dado, moneda, pasar) y cuántos están eligiendo; los que aún no han elegido muestran "eligiendo"; al repartirse el objeto el título pasa a "✓ Nombre gana 87".
+
 ## 0.10.0
 
 - Ajustes: la pestaña de ajustes de las ventanas se separa por contenido en secciones (Ventanas, Ventana de botín del juego, Tiradas e información, Tooltips y chat, Avisos y notificaciones, Avisos).

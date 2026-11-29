@@ -2,6 +2,9 @@ local ADDON, ns = ...
 
 local NEW = {
     enUS = {
+        CHOOSING_FMT = "%d choosing",
+        WINS_FMT = "%s wins",
+        CHOOSING_WORD = "choosing",
         SEC_ROLLINFO = "Rolls and information",
         SEC_LOOT = "Game loot window",
         SEC_TIPS = "Tooltips and chat",
@@ -41,6 +44,9 @@ local NEW = {
         WINNERS_FILTER = "Show: %s",
     },
     esES = {
+        CHOOSING_FMT = "%d eligiendo",
+        WINS_FMT = "%s gana",
+        CHOOSING_WORD = "eligiendo",
         SEC_ROLLINFO = "Tiradas e información",
         SEC_LOOT = "Ventana de botín del juego",
         SEC_TIPS = "Tooltips y chat",
@@ -80,6 +86,9 @@ local NEW = {
         WINNERS_FILTER = "Mostrar: %s",
     },
     deDE = {
+        CHOOSING_FMT = "%d wählen",
+        WINS_FMT = "%s gewinnt",
+        CHOOSING_WORD = "wählt",
         SEC_ROLLINFO = "Würfe und Informationen",
         SEC_LOOT = "Beutefenster des Spiels",
         SEC_TIPS = "Tooltips und Chat",
@@ -119,6 +128,9 @@ local NEW = {
         WINNERS_FILTER = "Anzeigen: %s",
     },
     frFR = {
+        CHOOSING_FMT = "%d en train de choisir",
+        WINS_FMT = "%s gagne",
+        CHOOSING_WORD = "choisit",
         SEC_ROLLINFO = "Jets et informations",
         SEC_LOOT = "Fenêtre de butin du jeu",
         SEC_TIPS = "Infobulles et chat",
@@ -158,6 +170,9 @@ local NEW = {
         WINNERS_FILTER = "Afficher : %s",
     },
     itIT = {
+        CHOOSING_FMT = "%d stanno scegliendo",
+        WINS_FMT = "%s vince",
+        CHOOSING_WORD = "sceglie",
         SEC_ROLLINFO = "Tiri e informazioni",
         SEC_LOOT = "Finestra del bottino del gioco",
         SEC_TIPS = "Tooltip e chat",
@@ -197,6 +212,9 @@ local NEW = {
         WINNERS_FILTER = "Mostra: %s",
     },
     ptBR = {
+        CHOOSING_FMT = "%d escolhendo",
+        WINS_FMT = "%s vence",
+        CHOOSING_WORD = "escolhendo",
         SEC_ROLLINFO = "Rolagens e informações",
         SEC_LOOT = "Janela de saque do jogo",
         SEC_TIPS = "Dicas e chat",
@@ -236,6 +254,9 @@ local NEW = {
         WINNERS_FILTER = "Mostrar: %s",
     },
     ruRU = {
+        CHOOSING_FMT = "%d выбирают",
+        WINS_FMT = "%s выигрывает",
+        CHOOSING_WORD = "выбирает",
         SEC_ROLLINFO = "Броски и информация",
         SEC_LOOT = "Окно добычи игры",
         SEC_TIPS = "Подсказки и чат",
@@ -275,6 +296,9 @@ local NEW = {
         WINNERS_FILTER = "Показать: %s",
     },
     koKR = {
+        CHOOSING_FMT = "%d명 선택 중",
+        WINS_FMT = "%s 승리",
+        CHOOSING_WORD = "선택 중",
         SEC_ROLLINFO = "굴림 및 정보",
         SEC_LOOT = "게임 전리품 창",
         SEC_TIPS = "툴팁과 채팅",
@@ -314,6 +338,9 @@ local NEW = {
         WINNERS_FILTER = "표시: %s",
     },
     zhCN = {
+        CHOOSING_FMT = "%d 人正在选择",
+        WINS_FMT = "%s 获胜",
+        CHOOSING_WORD = "选择中",
         SEC_ROLLINFO = "掷骰与信息",
         SEC_LOOT = "游戏拾取窗口",
         SEC_TIPS = "提示与聊天",
@@ -353,6 +380,9 @@ local NEW = {
         WINNERS_FILTER = "显示：%s",
     },
     zhTW = {
+        CHOOSING_FMT = "%d 人正在選擇",
+        WINS_FMT = "%s 獲勝",
+        CHOOSING_WORD = "選擇中",
         SEC_ROLLINFO = "擲骰與資訊",
         SEC_LOOT = "遊戲拾取視窗",
         SEC_TIPS = "提示與聊天",

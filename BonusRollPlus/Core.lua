@@ -693,6 +693,23 @@ local function RefreshPanel(f)
             if (e.kind == "need" or e.kind == "greed" or e.kind == "de") and e.value then lead = e break end
         end
     end
+    local counts, waiting = {}, 0
+    for _, e in ipairs(list) do
+        if e.kind == "wait" then waiting = waiting + 1 else counts[e.kind] = (counts[e.kind] or 0) + 1 end
+    end
+    if lead and lead.won then
+        local who = "|TInterface\\Buttons\\UI-CheckBox-Check:14:14:0:-1|t " .. string.format(L.WINS_FMT, lead.name)
+        p.title:SetText(who .. (lead.value and (" " .. lead.value) or ""))
+    elseif #list > 0 then
+        local parts = {}
+        for _, k in ipairs({ "need", "greed", "de", "pass" }) do
+            if counts[k] then parts[#parts + 1] = "|T" .. KIND[k].file .. ":14:14:0:-1|t " .. counts[k] end
+        end
+        if waiting > 0 then parts[#parts + 1] = string.format(L.CHOOSING_FMT, waiting) end
+        p.title:SetText(#parts > 0 and table.concat(parts, "   ") or L.TITLE)
+    else
+        p.title:SetText(L.TITLE)
+    end
     local shown = math.min(#list, 12)
     local ir, ig, ib = Hex(P.ink)
     local hr, hg, hb = Hex(P.hi)
@@ -736,7 +753,7 @@ local function RefreshPanel(f)
             if e.kind == "pass" then
                 row.num:SetText("-")
             elseif e.kind == "wait" then
-                row.num:SetText("...")
+                row.num:SetText(L.CHOOSING_WORD)
             else
                 row.num:SetText(e.value or "")
             end
