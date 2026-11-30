@@ -1872,24 +1872,35 @@ function ns.PlayWinSound(key)
     if ns.WIN_SOUNDS[1] then pcall(PlaySound, ns.WIN_SOUNDS[1].id, "Master") end
 end
 
-local function TooltipLevel(tip, data)
-    if not db or not tip or not tip.GetName then return end
+local function TagTooltipName(tip, link, ilvl, quality)
     local line = tip.TextLeft1 or _G[(tip:GetName() or "") .. "TextLeft1"]
     if not (line and line.GetText and line.SetText) then return end
+    local text = line:GetText()
+    if type(text) ~= "string" or text == "" or text:find("^|cff%x%x%x%x%x%x%(%d+%)|r ") then return end
+    local r, g, b = QualityColor(quality)
+    line:SetText(LevelTag(ilvl, r, g, b, "") .. " " .. text)
+end
+
+local function TooltipLevel(tip, data)
+    if not db or not tip or not tip.GetName then return end
     local link = type(data) == "table" and (data.hyperlink or (data.id and ("item:" .. data.id)))
-    if not link or tip.brpData == data then return end
-    tip.brpData = data
+    if not link then return end
     if not IsGear(link) then return end
     local ilvl = ItemMeta(link)
     if not ilvl then return end
     local quality = C_Item and C_Item.GetItemInfo and select(3, C_Item.GetItemInfo(link))
     if db.tipIlvl then
-        local text = line:GetText()
-        if type(text) == "string" and text ~= "" then
-            local r, g, b = QualityColor(quality)
-            line:SetText(LevelTag(ilvl, r, g, b, "") .. " " .. text)
+        TagTooltipName(tip, link, ilvl, quality)
+        -- other addons rewrite the name line after us: put the level back when they do
+        tip.brpLink = link
+        for _, delay in ipairs({ 0, 0.1 }) do
+            C_Timer.After(delay, function()
+                if tip.brpLink == link and tip.IsShown and tip:IsShown() then pcall(TagTooltipName, tip, link, ilvl, quality) end
+            end)
         end
     end
+    if tip.brpData == data then return end
+    tip.brpData = data
     local added
     if db.tipDelta then
         local delta = UpgradeDelta(link, ilvl)
