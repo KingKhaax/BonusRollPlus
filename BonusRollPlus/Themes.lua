@@ -154,8 +154,8 @@ local function MakeRow(id, title, titleES, p)
     end
     return {
         id = id, title = title, titleES = titleES, w = W, h = H, ops = ops, list = true,
-        icon = { x = 10, y = 11, size = 48, ring = 2, bgA = 0.4, badge = true },
-        name = { x = 68, y = 8, w = 214, font = p.font, size = p.nameSize or 14, color = "q", flags = "OUTLINE", lines = 1, upper = p.upper, noIlvl = true },
+        icon = { x = 10, y = 11, size = 48, ring = 2, bgA = 0.4 },
+        name = { x = 68, y = 8, w = 214, font = p.font, size = p.nameSize or 14, color = "q", flags = "OUTLINE", lines = 1, upper = p.upper },
         piece = { x = 68, y = 27, w = 214, font = p.font, size = 11, color = p.sub },
         bind = { x = 68, y = 57, w = 214, font = p.font, size = 10, color = p.sub },
         btn = btn, timer = timer,

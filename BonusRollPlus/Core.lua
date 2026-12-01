@@ -1288,7 +1288,11 @@ local function BuildGeneric(T)
     f.piece = Text(f, T.piece)
     if T.bind then
         f.bind = Text(f, T.bind)
-        f.value = Text(f, { x = 18, y = 84, w = 264, font = T.bind.font, size = T.bind.size, justify = "LEFT", color = T.bind.color })
+        if T.list then
+            f.value = Text(f, { x = 178, y = 27, w = 104, font = T.bind.font, size = T.bind.size, justify = "RIGHT", color = T.bind.color })
+        else
+            f.value = Text(f, { x = 18, y = 84, w = 264, font = T.bind.font, size = T.bind.size, justify = "LEFT", color = T.bind.color })
+        end
     end
     if T.ilvl then f.ilvl = Text(f, T.ilvl) end
     f.buttons = {}
@@ -2259,12 +2263,7 @@ function ns.BuildPreview(T, parent)
     f.icon:SetTexture(tex or "Interface\\Icons\\INV_Misc_QuestionMark")
     local slot = INVTYPE_CHEST or "Chest"
     local sub = C_Item and C_Item.GetItemSubClassInfo and C_Item.GetItemSubClassInfo(4, 3)
-    if f.badge then
-        f.name:SetText(L.SAMPLE_ITEM)
-        f.badge:SetText("27")
-    else
-        f.name:SetText(LevelTag(27, r, g, b, "") .. " " .. L.SAMPLE_ITEM)
-    end
+    f.name:SetText(LevelTag(27, r, g, b, "") .. " " .. L.SAMPLE_ITEM)
     f.piece:SetText(sub and (slot .. " · " .. sub) or slot)
     if f.bind then f.bind:SetText(ITEM_BIND_ON_PICKUP or "") end
     for _, btn in ipairs(f.buttons) do
