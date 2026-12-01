@@ -2024,7 +2024,7 @@ local function TooltipLevel(tip, data)
     end
     if tip.brpData == data then return end
     tip.brpData = data
-    local added = db.tipIlvl and true or nil
+    local added
     if ns.IsWished(ItemID(link)) then
         tip:AddLine("|cffffd100★ " .. L.WISH_TIP .. "|r")
         added = true
@@ -2047,7 +2047,6 @@ local function TooltipLevel(tip, data)
             added = true
         end
     end
-    if added and tip.Show then tip:Show() end
 end
 
 local CHAT_EVENTS = { "CHAT_MSG_LOOT", "CHAT_MSG_PARTY", "CHAT_MSG_PARTY_LEADER", "CHAT_MSG_RAID", "CHAT_MSG_RAID_LEADER", "CHAT_MSG_SAY", "CHAT_MSG_YELL", "CHAT_MSG_EMOTE", "CHAT_MSG_GUILD", "CHAT_MSG_OFFICER",
