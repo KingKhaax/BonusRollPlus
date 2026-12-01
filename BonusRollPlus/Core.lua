@@ -1987,6 +1987,12 @@ local TAGGED = "^|cff%x%x%x%x%x%x%(%d+%)|r "
 
 -- The level is kept on the name line by a hook on its SetText, so when the game or another addon rewrites the
 -- line the level goes back in the same frame (no flicker). The tag is cleared with the tooltip.
+local function FitWidth(tip, line)
+    if not (tip.GetWidth and tip.SetWidth and line.GetStringWidth) then return end
+    local need = line:GetStringWidth() + 22
+    if tip:GetWidth() + 0.5 < need then tip:SetWidth(need) end
+end
+
 local function TagTooltipName(tip, ilvl, quality)
     local line = tip.TextLeft1 or _G[(tip:GetName() or "") .. "TextLeft1"]
     if not (line and line.GetText and line.SetText) then return end
@@ -2011,6 +2017,7 @@ local function TagTooltipName(tip, ilvl, quality)
         line:SetText(tip.brpTag .. " " .. text)
         line.brpBusy = false
     end
+    FitWidth(tip, line)
 end
 
 local function TooltipLevel(tip, data)
