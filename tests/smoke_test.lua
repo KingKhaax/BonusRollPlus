@@ -139,6 +139,29 @@ end
 ns.OpenSettings()
 SlashCmdList.BONUSROLLPLUS("open")
 print("themes and settings ok")
+ns.ToggleWish(link)
+assert(ns.IsWished(2000), "an item added to the wishlist is wished")
+ns.ToggleWish(link)
+assert(not ns.IsWished(2000), "toggling again removes it")
+SlashCmdList.BONUSROLLPLUS("wish")
+SlashCmdList.BONUSROLLPLUS("wish " .. link)
+assert(ns.IsWished(2000), "/br wish [item] adds it")
+do
+    local hdb = ns.GetDB()
+    hdb.history = {
+        { t = 1000, link = link, q = 3, winner = "Zed", boss = "Ragnaros", ilvl = 50 },
+        { t = 2000, link = link, q = 3, winner = "Lyra", boss = "Ragnaros", ilvl = 50 },
+        { t = 3000, link = link, q = 3, winner = "Tuk", ilvl = 50 },
+    }
+    local all = ns.GetHistoryEntries(10)
+    local headers = 0
+    for _, e in ipairs(all) do if e.header then headers = headers + 1 end end
+    assert(#all == 5 and headers == 2, "history groups by boss: " .. #all .. " lines, " .. headers .. " headers")
+    local found = ns.GetHistoryEntries(10, 0, false, "lyra")
+    assert(#found == 2 and found[1].header, "history search keeps the matching drop under its boss")
+    assert(#ns.GetHistoryEntries(10, 0, false, "nobody") == 0, "history search with no match is empty")
+    hdb.history = {}
+end
 
 for loc, list in pairs(ns.FactsL) do assert(#list == #ns.Facts, "facts count " .. loc) end
 for loc, names in pairs(ns.ThemeNames) do assert(#names == #ns.ThemeList, "theme names " .. loc) end

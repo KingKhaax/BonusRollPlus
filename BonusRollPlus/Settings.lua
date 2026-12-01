@@ -648,21 +648,27 @@ local function BuildSettings(tab)
     check(L.WARN_USE, "warnUse", function(v) ns.SetValue("warnUse", v) end, 38)
     check(L.WARN_TRADE, "warnTrade", function(v) ns.SetValue("warnTrade", v) end, 38)
     check(L.WIN_NOTICE, "winNotice", function(v) ns.SetValue("winNotice", v) end, 38)
-    local sounds = {}
-    for _, entry in ipairs(ns.WIN_SOUNDS) do sounds[#sounds + 1] = { key = entry.key, label = L[entry.label] } end
-    local soundRow = CreateFrame("Frame", nil, child)
-    soundRow:SetSize(560, 28)
-    local soundLabel = Label(soundRow, L.WIN_SOUND_LABEL, 13, "#E8E8E8")
-    soundLabel:SetPoint("LEFT", soundRow, "LEFT", 24, 0)
-    local soundPick = MakeDropdown(soundRow, 200, 26, sounds, function() return db().winSound or "epic" end, function(v)
-        ns.SetValue("winSound", v)
-        ns.PlayWinSound(v)
-    end)
-    soundPick:SetPoint("LEFT", soundRow, "LEFT", 270, 0)
-    local soundTest = MakeButton(soundRow, L.WIN_SOUND_TEST, 100, 26, function() ns.PlayWinSound() end)
-    soundTest:SetPoint("LEFT", soundPick, "RIGHT", 8, 0)
-    function soundRow:Refresh() soundPick:Refresh() end
-    Add(soundRow, 36)
+    local function SoundRow(labelKey, dbKey)
+        local sounds = {}
+        for _, entry in ipairs(ns.WIN_SOUNDS) do sounds[#sounds + 1] = { key = entry.key, label = L[entry.label] } end
+        local row = CreateFrame("Frame", nil, child)
+        row:SetSize(560, 28)
+        local lab = Label(row, L[labelKey], 13, "#E8E8E8")
+        lab:SetPoint("LEFT", row, "LEFT", 24, 0)
+        local pick = MakeDropdown(row, 200, 26, sounds, function() return db()[dbKey] or "epic" end, function(v)
+            ns.SetValue(dbKey, v)
+            ns.PlayWinSound(v)
+        end)
+        pick:SetPoint("LEFT", row, "LEFT", 270, 0)
+        local test = MakeButton(row, L.WIN_SOUND_TEST, 100, 26, function() ns.PlayWinSound(db()[dbKey]) end)
+        test:SetPoint("LEFT", pick, "RIGHT", 8, 0)
+        function row:Refresh() pick:Refresh() end
+        Add(row, 36)
+    end
+    SoundRow("WIN_SOUND_LABEL", "winSound")
+    check(L.WISH_NOTICE, "wishNotice", function(v) ns.SetValue("wishNotice", v) end, 38)
+    SoundRow("WISH_SOUND_LABEL", "wishSound")
+    check(L.LOG_CHOICES, "logChoices", function(v) ns.SetValue("logChoices", v) end, 38)
 
     Section(L.SEC_ALERTS)
     check(L.SOUND_ALERT, "sound", option("sound"))
@@ -936,7 +942,7 @@ local function BuildProfiles(tab)
     tab.Refresh = Refresh
 end
 
-local HISTORY_ROWS, ROW_H = 30, 20
+local HISTORY_ROWS, ROW_H = 60, 20
 local textBox
 
 local function ShowTextBox(help, text)
@@ -1014,6 +1020,25 @@ local function BuildHistory(tab)
             tab.Refresh()
         end, L.WINNERS_FILTER)
     winners:SetPoint("TOPRIGHT", filter, "BOTTOMRIGHT", 0, -4)
+    tab.query = ""
+    local search = CreateFrame("EditBox", nil, tab)
+    search:SetSize(210, 26)
+    search:SetPoint("TOPRIGHT", winners, "BOTTOMRIGHT", 0, -4)
+    Solid(search, "BACKGROUND", DARK, 1):SetAllPoints()
+    Edges(search, EDGE, 1)
+    search:SetFontObject("ChatFontSmall")
+    search:SetTextInsets(8, 8, 0, 0)
+    search:SetAutoFocus(false)
+    search:SetMaxLetters(40)
+    local hintFs = Label(search, L.HISTORY_SEARCH, 12, "#8A8A8A")
+    hintFs:SetPoint("LEFT", 8, 0)
+    search:SetScript("OnTextChanged", function(self)
+        tab.query = self:GetText() or ""
+        hintFs:SetShown(tab.query == "")
+        tab.Refresh()
+    end)
+    search:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
+    search:SetScript("OnEnterPressed", function(self) self:ClearFocus() end)
     local sf, child = MakeScroll(tab, 584, 262)
     sf:SetPoint("TOPLEFT", 0, -126)
     local rows = {}
@@ -1048,7 +1073,7 @@ local function BuildHistory(tab)
     local show = MakeButton(tab, L.HISTORY_BTN, 200, 26, function() ns.PrintHistory(10) end)
     show:SetPoint("BOTTOMLEFT", 8, 4)
     local export = MakeButton(tab, L.HISTORY_EXPORT_BTN, 190, 26, function()
-        ShowTextBox(L.EXPORT_HELP, ns.GetHistoryPlain(tab.minQ, tab.mine))
+        ShowTextBox(L.EXPORT_HELP, ns.GetHistoryPlain(tab.minQ, tab.mine, tab.query))
     end)
     export:SetPoint("LEFT", show, "RIGHT", 8, 0)
     local clear = MakeButton(tab, L.HISTORY_CLEAR_BTN, 150, 26, function()
@@ -1067,7 +1092,7 @@ local function BuildHistory(tab)
         lines[3]:SetText(string.format(L.STATS_KINDS, needWon, greedWon))
         lines[4]:SetText(string.format(L.STATS_WEEK, week))
         lines[5]:SetText(string.format(L.STATS_SESSION, count, ns.FormatMoney(total)))
-        local entries = ns.GetHistoryEntries(HISTORY_ROWS, tab.minQ, tab.mine)
+        local entries = ns.GetHistoryEntries(HISTORY_ROWS, tab.minQ, tab.mine, tab.query)
         for i, row in ipairs(rows) do
             local entry = entries[i]
             if entry then

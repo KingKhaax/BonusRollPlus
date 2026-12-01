@@ -1,6 +1,6 @@
 local ADDON, ns = ...
 
-local DEFAULTS = { scale = 1, showRolls = true, locked = false, v = 3, theme = "glass", maxVisible = 3, alpha = 1, showUpgrade = true, compact = true, showValue = true, sound = false, flash = true, closeDelay = 2, countdown = true, stackDir = "up", stackGap = 12, fontScale = 1, ultra = false, autoPass = false, autoPassMin = 10, autoGreed = false, autoGreedGold = 5, useBlizzard = false, autoRecipe = false, hideWon = false, tipIlvl = true, tipDelta = true, tipValue = true, chatIlvl = true, warnUse = true, warnTrade = true, winNotice = true, winSound = "epic" }
+local DEFAULTS = { scale = 1, showRolls = true, locked = false, v = 3, theme = "glass", maxVisible = 3, alpha = 1, showUpgrade = true, compact = true, showValue = true, sound = false, flash = true, closeDelay = 2, countdown = true, stackDir = "up", stackGap = 12, fontScale = 1, ultra = false, autoPass = false, autoPassMin = 10, autoGreed = false, autoGreedGold = 5, useBlizzard = false, autoRecipe = false, hideWon = false, tipIlvl = true, tipDelta = true, tipValue = true, chatIlvl = true, warnUse = true, warnTrade = true, winNotice = true, winSound = "epic", logChoices = true, wishNotice = true, wishSound = "legendary" }
 local db
 
 local F_FRIZ = "Fonts\\FRIZQT__.TTF"
@@ -551,6 +551,10 @@ local function BlizzFrameFor(f)
     end
 end
 
+local function PanelOn(f)
+    return (db and db.showRolls and not (f.theme and f.theme.list)) and true or false
+end
+
 local function AttachPanel(f)
     local p = f.panel
     local bf = BlizzFrameFor(f)
@@ -563,7 +567,7 @@ local function AttachPanel(f)
     else
         p:SetPoint("BOTTOMLEFT", stack, "BOTTOMLEFT", 0, 0)
     end
-    p:SetShown(db and db.showRolls and true or false)
+    p:SetShown(PanelOn(f))
 end
 
 local function DetachPanel(f)
@@ -596,18 +600,19 @@ local function Layout()
             f:Hide()
             if f.mini then f.mini:Hide() end
             AttachPanel(f)
-        elseif shown < MAX_VISIBLE then
+        elseif shown < ((f.theme.list and not (db and db.ultra)) and math.max(MAX_VISIBLE, 6) or MAX_VISIBLE) then
             DetachPanel(f)
             shown = shown + 1
             put(f, offset)
-            offset = offset + (horizontal and (f.w + panelW + gap) or (f.h + gap))
+            local g = f.theme.list and math.min(gap, 3) or gap
+            offset = offset + (horizontal and (f.w + (f.theme.list and 0 or panelW) + g) or (f.h + g))
             w = f.w
             if f.mini then f.mini:Hide() end
             if f.queued then
                 f.queued = nil
                 f:SetAlpha(1)
                 f:Show()
-                f.panel:SetShown(db.showRolls)
+                f.panel:SetShown(PanelOn(f))
                 f.fade:Play()
             end
         else
@@ -739,6 +744,9 @@ local function RefreshPanel(f)
             b.count:SetText(n and n > 0 and n or "")
         end
     end
+    if lead and lead.won and f.theme.list and f.bind then
+        f.bind:SetText("|cff7dff7d" .. string.format(L.WINS_FMT, lead.name) .. (lead.value and (" " .. lead.value) or "") .. "|r")
+    end
     if lead and lead.won then
         local who = "|TInterface\\Buttons\\UI-CheckBox-Check:14:14:0:-1|t " .. string.format(L.WINS_FMT, lead.name)
         p.title:SetText(who .. (lead.value and (" " .. lead.value) or ""))
@@ -854,12 +862,15 @@ local function AddEntry(f, name, kind, value)
     return e
 end
 
-local function Choose(f, kind)
+local function Choose(f, kind, auto)
     if f.chosen then return end
     f.chosen = kind.key
     if f.rollID and not f.fake then
         RollOnLoot(f.rollID, kind.roll)
         if db.stats then db.stats.rolled = (db.stats.rolled or 0) + 1 end
+        if db.logChoices then
+            print("|cffffd100BonusRoll Plus|r: " .. string.format(auto and L.LOG_AUTO or L.LOG_MANUAL, kind.label, f.link or f.itemName or "?"))
+        end
     end
     local me = ShortName(UnitName("player"))
     AddEntry(f, me, kind.key, f.fake and math.random(1, 100) or nil)
@@ -1186,9 +1197,48 @@ local function BuildGenericButton(f, T, i, kind)
     return b
 end
 
+local function ShowRollTip(f)
+    if not f.entries and not f.lastNames then return end
+    local list = {}
+    for name, e in pairs(f.entries or {}) do list[#list + 1] = { name = name, kind = e.kind, value = e.value, won = e.won } end
+    for _, name in ipairs(f.lastNames or {}) do
+        if not (f.entries and f.entries[name]) then list[#list + 1] = { name = name, kind = "wait" } end
+    end
+    table.sort(list, function(a, b)
+        local ra, rb = RANK[a.kind] or 9, RANK[b.kind] or 9
+        if ra ~= rb then return ra < rb end
+        if (a.value or 0) ~= (b.value or 0) then return (a.value or 0) > (b.value or 0) end
+        return a.name < b.name
+    end)
+    GameTooltip:SetOwner(f.tipHit, "ANCHOR_RIGHT")
+    GameTooltip:SetText(f.itemName or "?")
+    for _, e in ipairs(list) do
+        local class = ClassOf(ShortName(e.name))
+        local c = class and RAID_CLASS_COLORS and RAID_CLASS_COLORS[class]
+        local right
+        if e.kind == "wait" then
+            right = L.CHOOSING_WORD
+        else
+            local k = KIND[e.kind] or KIND.wait
+            right = "|T" .. k.file .. ":14:14:0:-1|t" .. ((e.value and (" " .. e.value)) or "")
+        end
+        GameTooltip:AddDoubleLine((e.won and "|cff7dff7d✓|r " or "") .. e.name, right, c and c.r or 1, c and c.g or 1, c and c.b or 1, 0.9, 0.9, 0.9)
+    end
+    GameTooltip:Show()
+end
+
 local function BuildGeneric(T)
     local f = NewFrame(T)
     RunOps(f, T)
+    if T.list then
+        f.tipHit = CreateFrame("Frame", nil, f)
+        f.tipHit:SetPoint("TOPLEFT", f, "TOPLEFT", 66, -4)
+        f.tipHit:SetSize(T.btn.cells[1][1] - 70, T.h - 8)
+        f.tipHit:SetFrameLevel(f:GetFrameLevel() + 3)
+        f.tipHit:EnableMouse(true)
+        f.tipHit:SetScript("OnEnter", function() ShowRollTip(f) end)
+        f.tipHit:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    end
     local I = T.icon
     local rw = I.ring or 2
     f.ring = Rect(f, "ARTWORK", 0, I.x - rw, I.y - rw, I.size + rw * 2, I.size + rw * 2, "#FFFFFF")
@@ -1203,6 +1253,11 @@ local function BuildGeneric(T)
     f.icon = f:CreateTexture(nil, "ARTWORK", nil, 2)
     Place(f.icon, f, I.x, I.y, I.size)
     f.icon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
+    if I.badge then
+        f.badge = f:CreateFontString(nil, "OVERLAY")
+        Font(f.badge, F_ARIAL, 11, "OUTLINE")
+        f.badge:SetPoint("BOTTOMRIGHT", f.ring, "BOTTOMRIGHT", -2, 3)
+    end
     if I.tint then f.icon:SetVertexColor(Hex(I.tint)) end
     if I.desat then f.icon:SetDesaturated(true) end
     f.iconHit = CreateFrame("Frame", nil, f)
@@ -1221,6 +1276,10 @@ local function BuildGeneric(T)
     end)
     f.iconHit:SetScript("OnLeave", function() GameTooltip:Hide() end)
     f.iconHit:SetScript("OnMouseUp", function()
+        if f.link and IsAltKeyDown and IsAltKeyDown() and ns.ToggleWish then
+            ns.ToggleWish(f.link)
+            return
+        end
         if not (f.link and IsControlKeyDown()) then return end
         local dress = _G.DressUpItemLink or _G.DressUpLink
         if dress then dress(f.link) end
@@ -1363,7 +1422,7 @@ local function Setup(f, data)
     f.token = rollToken
     f.deadline = GetTime() + (f.rollTime or 60000) / 1000 + 10
     f.canDE, f.canGreed, f.canNeed = data.canDE, data.canGreed, data.canNeed
-    f.autoDone, f.expired = nil, nil
+    f.autoDone, f.expired, f.logged, f.wishDone = nil, nil, nil, nil
     ApplyFontScale(f)
     f.chosen, f.entries = nil, nil
     f.itemID = ItemID(data.link)
@@ -1382,6 +1441,7 @@ local function Setup(f, data)
         local suffix = ""
         if ilvl and not spec.noIlvl and IsGear(f.link) then suffix = LevelTag(ilvl, f.qr, f.qg, f.qb, "") .. " " end
         f.name:SetText(suffix .. nm)
+        if f.badge then f.badge:SetText((ilvl and IsGear(f.link)) and ilvl or "") end
         local pieceText = piece or ""
         if db.showUpgrade then
             local delta = UpgradeDelta(f.link, ilvl)
@@ -1430,7 +1490,7 @@ local function Setup(f, data)
         end
         btn:Paint(ok and true or false)
     end
-    f.panel:SetShown(db.showRolls)
+    f.panel:SetShown(PanelOn(f))
     f.panel.offset = 0
     for _, row in ipairs(f.panel.rows) do
         row.icon:Hide()
@@ -1482,7 +1542,7 @@ local function MarkWon(f, name, link)
     end
     if db.history then
         table.insert(db.history, {
-            t = time(), link = link, id = ItemID(link), ilvl = (ItemMeta(link)), q = ItemQuality(link), price = ItemSell(link), winner = name, kind = e.kind, value = e.value,
+            t = time(), boss = (db.lastBoss and time() - (db.lastBoss.t or 0) < 1200) and db.lastBoss.name or nil, link = link, id = ItemID(link), ilvl = (ItemMeta(link)), q = ItemQuality(link), price = ItemSell(link), winner = name, kind = e.kind, value = e.value,
             me = name == ShortName(UnitName("player")),
         })
         while #db.history > 100 do table.remove(db.history, 1) end
@@ -1666,7 +1726,7 @@ local function AutoDecide(f)
                 return false
             end
             if known == false then
-                Choose(f, KIND.need)
+                Choose(f, KIND.need, true)
                 print("|cffffd100BonusRoll Plus|r: " .. string.format(L.AUTO_RECIPE_MSG, link, prof))
                 return true
             end
@@ -1675,7 +1735,7 @@ local function AutoDecide(f)
     if db.autoPass then
         local delta = UpgradeDelta(link, (ItemMeta(link)))
         if delta and delta <= -(tonumber(db.autoPassMin) or 10) then
-            Choose(f, KIND.pass)
+            Choose(f, KIND.pass, true)
             print("|cffffd100BonusRoll Plus|r: " .. string.format(L.AUTO_PASS_MSG, link, -delta))
             return true
         end
@@ -1684,12 +1744,42 @@ local function AutoDecide(f)
         local value = TsmValue("DBMarket", ItemID(link)) or (type(sell) == "number" and sell) or nil
         local limit = (tonumber(db.autoGreedGold) or 5) * 10000
         if value and value < limit then
-            Choose(f, KIND.greed)
+            Choose(f, KIND.greed, true)
             print("|cffffd100BonusRoll Plus|r: " .. string.format(L.AUTO_GREED_MSG, link, tonumber(db.autoGreedGold) or 5))
             return true
         end
     end
     return true
+end
+
+function ns.IsWished(id)
+    return id and db and db.wishlist and db.wishlist[id] and true or false
+end
+
+local function ApplyWish(f)
+    if f.wishDone or not f.itemID or not ns.IsWished(f.itemID) then return end
+    f.wishDone = true
+    if f.bind then f.bind:SetText("|cffffd100★ " .. L.WISH_TAG .. "|r") end
+    if db.wishNotice and not f.fake then
+        ns.PlayWinSound(db.wishSound)
+        print("|cffffd100BonusRoll Plus|r: " .. string.format(L.WISH_MSG, f.link or f.itemName or "?"))
+    end
+end
+
+function ns.ToggleWish(link)
+    local id = ItemID(link)
+    if not id then return end
+    db.wishlist = db.wishlist or {}
+    if db.wishlist[id] then
+        db.wishlist[id] = nil
+        print("|cffffd100BonusRoll Plus|r: " .. string.format(L.WISH_REMOVED, link))
+    else
+        db.wishlist[id] = true
+        print("|cffffd100BonusRoll Plus|r: " .. string.format(L.WISH_ADDED, link))
+    end
+    for _, f in ipairs(active) do
+        if f.itemID == id and not f.fake then f.wishDone = nil end
+    end
 end
 
 local function OnStartRoll(rollID, rollTime)
@@ -1713,6 +1803,7 @@ local function OnStartRoll(rollID, rollTime)
         print("|cffff5555BonusRoll Plus|r: " .. tostring(err))
         return
     end
+    ApplyWish(f)
     if f.hostBlizz then
         local token = f.token
         for _, delay in ipairs({ 0.1, 0.4, 1, 2.5 }) do
@@ -1738,6 +1829,10 @@ local function OnCancelRoll(rollID)
             local hasWinner = false
             for _, e in pairs(f.entries or {}) do
                 if e.won then hasWinner = true break end
+            end
+            if not f.chosen and not f.logged and db.logChoices then
+                f.logged = true
+                print("|cffffd100BonusRoll Plus|r: " .. string.format(L.LOG_TIMEOUT, f.link or f.itemName or "?"))
             end
             if hasWinner or f.closingSoon then
                 -- the award already closes it a few seconds later
@@ -1826,7 +1921,7 @@ end
 
 function ns.SetShowRolls(v)
     db.showRolls = v and true or false
-    for _, f in ipairs(active) do f.panel:SetShown(db.showRolls and not f.queued) end
+    for _, f in ipairs(active) do f.panel:SetShown(PanelOn(f) and not f.queued) end
 end
 
 function ns.SetOption(key, v)
@@ -1914,6 +2009,10 @@ local function TooltipLevel(tip, data)
     if tip.brpData == data then return end
     tip.brpData = data
     local added
+    if ns.IsWished(ItemID(link)) then
+        tip:AddLine("|cffffd100★ " .. L.WISH_TIP .. "|r")
+        added = true
+    end
     if db.tipDelta then
         local delta = UpgradeDelta(link, ilvl)
         if delta then
@@ -2045,28 +2144,42 @@ local function HistoryItem(h)
     return link, ilvl
 end
 
-function ns.GetHistoryEntries(n, minQuality, mineOnly)
-    local out, list = {}, db.history or {}
+function ns.GetHistoryEntries(n, minQuality, mineOnly, query)
+    local out, list, picked = {}, db.history or {}, {}
+    query = type(query) == "string" and query ~= "" and query:lower() or nil
     for i = #list, 1, -1 do
-        if #out >= (n or 30) then break end
+        if #picked >= (n or 30) then break end
         local h = list[i]
         if (not minQuality or minQuality <= 0 or (h.q or 0) >= minQuality) and (not mineOnly or h.me) then
             local link, ilvl = HistoryItem(h)
-            local who = h.me and ("|cff40ff40" .. tostring(h.winner) .. "|r") or tostring(h.winner)
-            local level = IsGear(link) and LevelTag(ilvl, QualityColor(h.q)) or ""
-            local roll = h.value and (" (" .. h.value .. ")") or ""
-            out[#out + 1] = {
-                link = link,
-                text = string.format("%s  %s%s  >  %s%s", date("%d/%m %H:%M", h.t), link or "?", level, who, roll),
-            }
+            local boss = h.boss or L.HISTORY_OTHER
+            local hay = ((link and link:match("%[(.-)%]")) or "") .. " " .. tostring(h.winner) .. " " .. boss
+            if not query or hay:lower():find(query, 1, true) then
+                picked[#picked + 1] = { h = h, link = link, ilvl = ilvl, boss = boss }
+            end
         end
+    end
+    local lastBoss
+    for _, p in ipairs(picked) do
+        local h = p.h
+        if p.boss ~= lastBoss then
+            lastBoss = p.boss
+            out[#out + 1] = { header = true, text = "|cffffd100" .. p.boss .. "|r" }
+        end
+        local who = h.me and ("|cff40ff40" .. tostring(h.winner) .. "|r") or tostring(h.winner)
+        local level = IsGear(p.link) and LevelTag(p.ilvl, QualityColor(h.q)) or ""
+        local roll = h.value and (" (" .. h.value .. ")") or ""
+        out[#out + 1] = {
+            link = p.link,
+            text = string.format("%s  %s%s  >  %s%s", date("%d/%m %H:%M", h.t), p.link or "?", level, who, roll),
+        }
     end
     return out
 end
 
-function ns.GetHistoryPlain(minQuality, mineOnly)
+function ns.GetHistoryPlain(minQuality, mineOnly, query)
     local lines = {}
-    for _, entry in ipairs(ns.GetHistoryEntries(100, minQuality, mineOnly)) do
+    for _, entry in ipairs(ns.GetHistoryEntries(100, minQuality, mineOnly, query)) do
         local text = entry.text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("|T.-|t", ""):gsub("|H.-|h(.-)|h", "%1")
         lines[#lines + 1] = text
     end
@@ -2131,7 +2244,12 @@ function ns.BuildPreview(T, parent)
     f.icon:SetTexture(tex or "Interface\\Icons\\INV_Misc_QuestionMark")
     local slot = INVTYPE_CHEST or "Chest"
     local sub = C_Item and C_Item.GetItemSubClassInfo and C_Item.GetItemSubClassInfo(4, 3)
-    f.name:SetText(LevelTag(27, r, g, b, "") .. " " .. L.SAMPLE_ITEM)
+    if f.badge then
+        f.name:SetText(L.SAMPLE_ITEM)
+        f.badge:SetText("27")
+    else
+        f.name:SetText(LevelTag(27, r, g, b, "") .. " " .. L.SAMPLE_ITEM)
+    end
     f.piece:SetText(sub and (slot .. " · " .. sub) or slot)
     if f.bind then f.bind:SetText(ITEM_BIND_ON_PICKUP or "") end
     for _, btn in ipairs(f.buttons) do
@@ -2209,9 +2327,22 @@ local function Slash(msg)
         else
             print("|cffffd100BonusRoll Plus|r: " .. L.SCALE_USAGE)
         end
+    elseif cmd == "wish" then
+        local id = ItemID(arg)
+        if id then
+            ns.ToggleWish(arg)
+        else
+            local n = 0
+            for wid in pairs(db.wishlist or {}) do
+                n = n + 1
+                local name, link = (C_Item and C_Item.GetItemInfo or GetItemInfo)(wid)
+                print("|cffffd100BonusRoll Plus|r: ★ " .. (link or name or ("item:" .. wid)))
+            end
+            print("|cffffd100BonusRoll Plus|r: " .. string.format(L.WISH_LIST, n))
+        end
     elseif cmd == "rolls" then
         db.showRolls = not db.showRolls
-        for _, f in ipairs(active) do f.panel:SetShown(db.showRolls and not f.queued) end
+        for _, f in ipairs(active) do f.panel:SetShown(PanelOn(f) and not f.queued) end
     elseif cmd == "open" or cmd == "options" or cmd == "settings" then
         if ns.OpenSettings then ns.OpenSettings() end
     elseif cmd == "debug" then
@@ -2233,7 +2364,7 @@ end
 
 local ev = CreateFrame("Frame")
 ev:RegisterEvent("ADDON_LOADED")
-ev:SetScript("OnEvent", function(self, event, a, b, c, d)
+ev:SetScript("OnEvent", function(self, event, a, b, c, d, e)
     if event == "ADDON_LOADED" and a == ADDON then
         BonusRollPlusDB = BonusRollPlusDB or {}
         db = BonusRollPlusDB
@@ -2269,6 +2400,7 @@ ev:SetScript("OnEvent", function(self, event, a, b, c, d)
         self:RegisterEvent("START_LOOT_ROLL")
         self:RegisterEvent("CANCEL_LOOT_ROLL")
         self:RegisterEvent("CHAT_MSG_LOOT")
+        pcall(self.RegisterEvent, self, "ENCOUNTER_END")
         pcall(self.RegisterEvent, self, "PLAYER_SPECIALIZATION_CHANGED")
         pcall(self.RegisterEvent, self, "ACTIVE_TALENT_GROUP_CHANGED")
         self:RegisterEvent("PLAYER_LOGIN")
@@ -2290,6 +2422,8 @@ ev:SetScript("OnEvent", function(self, event, a, b, c, d)
         OnStartRoll(a, b)
     elseif event == "CANCEL_LOOT_ROLL" then
         OnCancelRoll(a)
+    elseif event == "ENCOUNTER_END" then
+        if e == 1 and type(b) == "string" and db then db.lastBoss = { name = b, t = time() } end
     elseif event == "CHAT_MSG_LOOT" then
         OnLootMessage(a)
     elseif event == "PLAYER_SPECIALIZATION_CHANGED" or event == "ACTIVE_TALENT_GROUP_CHANGED" then

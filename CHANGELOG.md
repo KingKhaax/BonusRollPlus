@@ -2,6 +2,10 @@
 
 ## Pendiente (sin publicar)
 
+- Listas compactas como lista única: sin panel lateral, filas pegadas (hasta 6 a la vez), el nivel en la esquina del icono, tooltip al pasar el ratón con quién eligió qué y el ganador en verde dentro de la fila.
+- Lista de deseos: Alt+clic en el icono de un objeto (o /br wish [objeto]) lo añade o quita; cuando cae uno de tu lista la ventana lo marca con una estrella y suena un sonido a elegir, y el tooltip lo indica. /br wish lista los objetos.
+- Registro en el chat de cada elección enviada (tuya o de una regla automática) y aviso cuando se acaba el tiempo sin elegir y el juego pasa por ti.
+- Historial agrupado por jefe, con buscador de jugador, objeto o jefe.
 - Diseños: la pestaña Diseños se divide en dos grupos desplegables, "Ventanas de tirada" (los 10 de siempre) y "Listas compactas" (10 nuevos de una sola fila: icono, nombre, barra de tiempo y los botones de dado, moneda, desencantar y pasar con el número de jugadores que eligió cada uno).
 - Lista de tiradas: desde 5 jugadores (objetos de banda o mazmorras grandes) muestra 5 filas y una barra lateral a la derecha; se baja y se sube arrastrando la barra o con la rueda del ratón.
 - Lista de tiradas: el título resume en vivo cuántos eligieron cada opción (dado, moneda, pasar) y cuántos están eligiendo; los que aún no han elegido muestran "eligiendo"; al repartirse el objeto el título pasa a "✓ Nombre gana 87".
