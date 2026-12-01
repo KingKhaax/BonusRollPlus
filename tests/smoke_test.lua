@@ -304,4 +304,5 @@ for loc, items in pairs(ns.ChangelogL["0.9.1"]) do assert(#items == 3, "0.9.1 no
 for loc, items in pairs(ns.ChangelogL["0.9.2"]) do assert(#items == 3, "0.9.2 notes " .. loc) end
 for loc, items in pairs(ns.ChangelogL["0.10.0"]) do assert(#items == 3, "0.10.0 notes " .. loc) end
 for loc, items in pairs(ns.ChangelogL["0.11.0"]) do assert(#items == 3, "0.11.0 notes " .. loc) end
-print("0.11.0 ok")
+for loc, items in pairs(ns.ChangelogL["0.11.1"]) do assert(#items == 3, "0.11.1 notes " .. loc) end
+print("0.11.1 ok")

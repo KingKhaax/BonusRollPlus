@@ -215,3 +215,46 @@ ns.ChangelogL["0.11.0"] = {
         "擲骰清單即時彙總各人的選擇，5 人以上出現捲軸並支援滑鼠滾輪。歷史記錄依首領分組並可搜尋。",
     },
 }
+
+ns.ChangelogL["0.11.1"] = {
+    deDE = {
+        "Behoben: Der Name im Tooltip eines Gegenstands bewegte sich seitlich hin und her, wenn daneben der Vergleich mit der angelegten Ausrüstung stand. Jetzt bleibt er ruhig.",
+        "Die Gegenstandsstufe bleibt auf der Namenszeile, auch wenn ein anderes Addon die Zeile neu schreibt, ohne zu flackern.",
+        "Die Stufe erscheint in mehr Chatkanälen, und Gegenstände, die das Spiel noch nicht kennt, werden dafür nachgeladen.",
+    },
+    frFR = {
+        "Corrigé : le nom dans l'infobulle d'un objet oscillait de gauche à droite quand la comparaison avec l'équipement porté s'affichait à côté. Il reste maintenant immobile.",
+        "Le niveau d'objet reste sur la ligne du nom même si un autre addon la réécrit, sans scintiller.",
+        "Le niveau apparaît dans plus de canaux de chat, et les objets que le jeu ne connaît pas encore sont chargés pour cela.",
+    },
+    itIT = {
+        "Corretto: il nome nel tooltip di un oggetto oscillava da un lato all'altro quando accanto compariva il confronto con l'equipaggiamento indossato. Ora resta fermo.",
+        "Il livello dell'oggetto resta sulla riga del nome anche se un altro addon la riscrive, senza sfarfallio.",
+        "Il livello compare in più canali della chat, e gli oggetti che il gioco non conosce ancora vengono caricati per questo.",
+    },
+    ptBR = {
+        "Corrigido: o nome na dica de um item balançava de um lado para o outro quando a comparação com o equipamento vestido aparecia ao lado. Agora fica parado.",
+        "O nível do item permanece na linha do nome mesmo que outro addon a reescreva, sem piscar.",
+        "O nível aparece em mais canais do chat, e itens que o jogo ainda não conhece são carregados para isso.",
+    },
+    ruRU = {
+        "Исправлено: название в подсказке предмета качалось из стороны в сторону, когда рядом показывалось сравнение с надетой экипировкой. Теперь оно стоит на месте.",
+        "Уровень предмета остаётся в строке названия, даже если другой аддон её перезаписывает, без мерцания.",
+        "Уровень показывается в большем числе каналов чата, а неизвестные игре предметы для этого подгружаются.",
+    },
+    koKR = {
+        "수정: 착용 장비와의 비교가 옆에 나올 때 아이템 툴팁의 이름이 좌우로 흔들리던 문제를 고쳤습니다. 이제 가만히 있습니다.",
+        "다른 애드온이 이름 줄을 다시 써도 아이템 레벨이 깜박임 없이 이름 줄에 유지됩니다.",
+        "아이템 레벨이 더 많은 채팅 채널에 표시되며, 게임이 아직 모르는 아이템은 이를 위해 불러옵니다.",
+    },
+    zhCN = {
+        "修复：旁边显示与当前装备的对比时，物品提示中的名称会左右晃动。现在保持稳定。",
+        "即使其他插件重写名称行，物品等级也会无闪烁地保留在名称行上。",
+        "物品等级现在出现在更多聊天频道中，游戏尚未识别的物品会为此被加载。",
+    },
+    zhTW = {
+        "修復：旁邊顯示與目前裝備的比較時，物品提示中的名稱會左右晃動。現在保持穩定。",
+        "即使其他外掛重寫名稱行，物品等級也會無閃爍地保留在名稱行上。",
+        "物品等級現在出現在更多聊天頻道中，遊戲尚未識別的物品會為此被載入。",
+    },
+}

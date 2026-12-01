@@ -11,6 +11,19 @@ local PANEL, DARK, LINE = "#262626", "#0F0F0F", "#3A3A3A"
 
 local CHANGES = {
     {
+        v = "0.11.1", d = "01/12/2026",
+        en = {
+            "Fixed: the name in an item tooltip shook from side to side when the comparison with what you wear showed next to it. It now stays still.",
+            "The item level stays on the name line even if another addon rewrites the line, without flicker.",
+            "The level shows in more chat channels, and items the game does not know yet are loaded for it.",
+        },
+        es = {
+            "Arreglado: el nombre en el tooltip de un objeto vibraba de lado a lado cuando al lado salía la comparación con lo que llevas puesto. Ahora se queda quieto.",
+            "El nivel del objeto se mantiene en la línea del nombre aunque otro addon la reescriba, sin parpadeo.",
+            "El nivel sale en más canales del chat, y los objetos que el juego aún no conoce se cargan para ello.",
+        },
+    },
+    {
         v = "0.11.0", d = "01/12/2026",
         en = {
             "10 new compact list designs in a second, collapsible group of the Designs tab. They make a single list: one row per item, the level on the icon, the number of players per choice on the buttons, a tooltip with every roll and the winner in green.",

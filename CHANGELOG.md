@@ -1,5 +1,11 @@
 # Cambios
 
+## 0.11.1
+
+- Tooltips: el nombre del objeto ya no vibra de lado a lado cuando al lado sale la comparación con lo que llevas puesto; el addon no fuerza que el tooltip se recalcule.
+- El nivel del objeto se mantiene en la línea del nombre aunque otro addon la reescriba, sin parpadeo.
+- El nivel del objeto sale en más canales del chat (gritar, emote, oficiales, instancia, susurros y canales generales) y se cargan los objetos que el juego aún no conoce.
+
 ## 0.11.0
 
 - Listas compactas como lista única: sin panel lateral, filas pegadas (hasta 6 a la vez), el nivel en la esquina del icono, tooltip al pasar el ratón con quién eligió qué y el ganador en verde dentro de la fila.
