@@ -120,7 +120,7 @@ handler(self, "CANCEL_LOOT_ROLL", 7)
 for _, fn in ipairs(timers) do fn() end
 SlashCmdList.BONUSROLLPLUS("test")
 for _, fn in ipairs(timers) do fn() end
-assert(#ns.Themes == 10, "expected 10 themes")
+assert(#ns.Themes == 20, "expected 20 themes")
 SlashCmdList.BONUSROLLPLUS("scale 0.8")
 SlashCmdList.BONUSROLLPLUS("rolls")
 SlashCmdList.BONUSROLLPLUS("reset")
@@ -129,7 +129,7 @@ SlashCmdList.BONUSROLLPLUS("")
 assert(#sent >= 2, "version announce was not sent")
 print("smoke test passed, rolled:", _G.__rolled and (_G.__rolled[1] .. "/" .. _G.__rolled[2]) or "none")
 
-assert(#ns.ThemeList == 10, "expected 10 designs, got " .. #ns.ThemeList)
+assert(#ns.ThemeList == 20, "expected 20 designs, got " .. #ns.ThemeList)
 for _, T in ipairs(ns.ThemeList) do
     ns.ApplyTheme(T.id)
     ns.RunTest()

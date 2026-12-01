@@ -733,6 +733,12 @@ local function RefreshPanel(f)
     for _, e in ipairs(list) do
         if e.kind == "wait" then waiting = waiting + 1 else counts[e.kind] = (counts[e.kind] or 0) + 1 end
     end
+    for _, b in ipairs(f.buttons or {}) do
+        if b.count then
+            local n = counts[b.kind.key]
+            b.count:SetText(n and n > 0 and n or "")
+        end
+    end
     if lead and lead.won then
         local who = "|TInterface\\Buttons\\UI-CheckBox-Check:14:14:0:-1|t " .. string.format(L.WINS_FMT, lead.name)
         p.title:SetText(who .. (lead.value and (" " .. lead.value) or ""))
@@ -1153,6 +1159,12 @@ local function BuildGenericButton(f, T, i, kind)
     else
         b.icon:SetPoint("LEFT", b, "LEFT", 8, 0)
         b.label:SetPoint("LEFT", b.icon, "RIGHT", 8, 0)
+    end
+    if B.count then
+        b.count = b:CreateFontString(nil, "OVERLAY")
+        Font(b.count, B.labelFont or F_ARIAL, B.countSize or 11, "OUTLINE")
+        b.count:SetPoint("BOTTOMRIGHT", b, "BOTTOMRIGHT", -2, 2)
+        b.count:SetTextColor(Hex(inkHex))
     end
     function b:Paint(enabled)
         self.enabled = enabled

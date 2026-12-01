@@ -476,26 +476,75 @@ local function BuildDesigns(tab)
     local sf, child = MakeScroll(tab, 584, 404)
     sf:SetPoint("TOPLEFT", 0, -54)
     tab.sf, tab.child = sf, child
-    local scale = 0.56
-    local rows = math.ceil(#ns.ThemeList / 3)
-    sf:Sync(rows * 198 + 8)
+    local groups = {
+        { label = L.DESIGN_GROUP_WINDOWS, items = {}, w = 186, h = 192, cols = 3, step = 194, scale = 0.56 },
+        { label = L.DESIGN_GROUP_LIST, items = {}, w = 284, h = 98, cols = 2, step = 292, scale = 0.62 },
+    }
+    for i, T in ipairs(ns.ThemeList) do
+        local g = groups[T.list and 2 or 1]
+        g.items[#g.items + 1] = i
+    end
+    local current = ns.GetDB().theme
+    for _, g in ipairs(groups) do
+        for _, i in ipairs(g.items) do
+            if ns.ThemeList[i].id == current then g.open = true end
+        end
+    end
+    if not groups[1].open and not groups[2].open then groups[1].open = true end
+    local byIndex = {}
+    local function Relayout()
+        local y = 4
+        for _, g in ipairs(groups) do
+            g.header:ClearAllPoints()
+            g.header:SetPoint("TOPLEFT", child, "TOPLEFT", 4, -y)
+            g.header.fs:SetText((g.open and "v  " or ">  ") .. g.label .. "  (" .. #g.items .. ")")
+            y = y + 32
+            local n = 0
+            for _, i in ipairs(g.items) do
+                local c = byIndex[i]
+                if c then
+                    if g.open then
+                        local col, row = n % g.cols, math.floor(n / g.cols)
+                        c:ClearAllPoints()
+                        c:SetPoint("TOPLEFT", child, "TOPLEFT", 4 + col * g.step, -(y + row * (g.h + 6)))
+                        c:Show()
+                    else
+                        c:Hide()
+                    end
+                end
+                n = n + 1
+            end
+            if g.open then y = y + math.ceil(#g.items / g.cols) * (g.h + 6) end
+            y = y + 4
+        end
+        sf:Sync(y + 8)
+    end
+    for _, g in ipairs(groups) do
+        g.header = MakeButton(child, "", 572, 26, function()
+            g.open = not g.open
+            Relayout()
+        end)
+        g.header.fs:ClearAllPoints()
+        g.header.fs:SetPoint("LEFT", 12, 0)
+        g.header.fs:SetJustifyH("LEFT")
+        g.header.fs:SetWidth(540)
+    end
     local function BuildNext(i)
         local T = ns.ThemeList[i]
         if not T then return end
-        local col, row = (i - 1) % 3, math.floor((i - 1) / 3)
+        local g = groups[T.list and 2 or 1]
         local c = CreateFrame("Button", nil, child)
-        c:SetSize(186, 192)
-        c:SetPoint("TOPLEFT", child, "TOPLEFT", 4 + col * 194, -(4 + row * 198))
+        c:SetSize(g.w, g.h)
         c.T = T
         c.bg = Solid(c, "BACKGROUND", "#FFFFFF", 0.04)
         c.bg:SetAllPoints()
         c.edges = Edges(c, LINE, 1)
         local pv = ns.BuildPreview(T, c)
-        pv:SetScale(scale)
-        pv:SetPoint("TOPLEFT", c, "TOPLEFT", 9 / scale, -6 / scale)
+        pv:SetScale(g.scale)
+        pv:SetPoint("TOPLEFT", c, "TOPLEFT", 9 / g.scale, -6 / g.scale)
         c.name = Label(c, ((ns.ThemeNames[ns.locale] or ns.ThemeNames.enUS)[i] or T.title) .. (i == 1 and ("\n|cff1784D1(" .. L.DEFAULT_TAG .. ")|r") or ""), 13, SOFT)
-        c.name:SetPoint("TOP", c, "TOP", 0, -158)
-        c.name:SetWidth(176)
+        c.name:SetPoint("TOP", c, "TOP", 0, T.list and -(8 + T.h * g.scale + 2) or -158)
+        c.name:SetWidth(g.w - 10)
         c.name:SetJustifyH("CENTER")
         local top = CreateFrame("Frame", nil, c)
         top:SetAllPoints()
@@ -515,8 +564,10 @@ local function BuildDesigns(tab)
         c:SetScript("OnEnter", function(self) if ns.GetDB().theme ~= T.id then SetEdges(self.edges, ACCENT, 0.6) end end)
         c:SetScript("OnLeave", function() RefreshCells() end)
         cells[#cells + 1] = c
+        byIndex[i] = c
         RefreshCells()
     end
+    Relayout()
     tab.BuildAll = function()
         if previewsBuilt then return end
         previewsBuilt = true
@@ -526,6 +577,7 @@ local function BuildDesigns(tab)
                 built = built + 1
                 if ns.ThemeList[built] then BuildNext(built) end
             end
+            Relayout()
             if built < #ns.ThemeList then C_Timer.After(0, Step) end
         end
         Step()

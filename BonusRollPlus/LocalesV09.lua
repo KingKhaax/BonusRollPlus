@@ -2,6 +2,8 @@ local ADDON, ns = ...
 
 local NEW = {
     enUS = {
+        DESIGN_GROUP_WINDOWS = "Roll windows",
+        DESIGN_GROUP_LIST = "Compact lists",
         CHOOSING_FMT = "%d choosing",
         WINS_FMT = "%s wins",
         CHOOSING_WORD = "choosing",
@@ -44,6 +46,8 @@ local NEW = {
         WINNERS_FILTER = "Show: %s",
     },
     esES = {
+        DESIGN_GROUP_WINDOWS = "Ventanas de tirada",
+        DESIGN_GROUP_LIST = "Listas compactas",
         CHOOSING_FMT = "%d eligiendo",
         WINS_FMT = "%s gana",
         CHOOSING_WORD = "eligiendo",
@@ -86,6 +90,8 @@ local NEW = {
         WINNERS_FILTER = "Mostrar: %s",
     },
     deDE = {
+        DESIGN_GROUP_WINDOWS = "Würfelfenster",
+        DESIGN_GROUP_LIST = "Kompaktlisten",
         CHOOSING_FMT = "%d wählen",
         WINS_FMT = "%s gewinnt",
         CHOOSING_WORD = "wählt",
@@ -128,6 +134,8 @@ local NEW = {
         WINNERS_FILTER = "Anzeigen: %s",
     },
     frFR = {
+        DESIGN_GROUP_WINDOWS = "Fenêtres de jet",
+        DESIGN_GROUP_LIST = "Listes compactes",
         CHOOSING_FMT = "%d en train de choisir",
         WINS_FMT = "%s gagne",
         CHOOSING_WORD = "choisit",
@@ -170,6 +178,8 @@ local NEW = {
         WINNERS_FILTER = "Afficher : %s",
     },
     itIT = {
+        DESIGN_GROUP_WINDOWS = "Finestre di tiro",
+        DESIGN_GROUP_LIST = "Elenchi compatti",
         CHOOSING_FMT = "%d stanno scegliendo",
         WINS_FMT = "%s vince",
         CHOOSING_WORD = "sceglie",
@@ -212,6 +222,8 @@ local NEW = {
         WINNERS_FILTER = "Mostra: %s",
     },
     ptBR = {
+        DESIGN_GROUP_WINDOWS = "Janelas de rolagem",
+        DESIGN_GROUP_LIST = "Listas compactas",
         CHOOSING_FMT = "%d escolhendo",
         WINS_FMT = "%s vence",
         CHOOSING_WORD = "escolhendo",
@@ -254,6 +266,8 @@ local NEW = {
         WINNERS_FILTER = "Mostrar: %s",
     },
     ruRU = {
+        DESIGN_GROUP_WINDOWS = "Окна броска",
+        DESIGN_GROUP_LIST = "Компактные списки",
         CHOOSING_FMT = "%d выбирают",
         WINS_FMT = "%s выигрывает",
         CHOOSING_WORD = "выбирает",
@@ -296,6 +310,8 @@ local NEW = {
         WINNERS_FILTER = "Показать: %s",
     },
     koKR = {
+        DESIGN_GROUP_WINDOWS = "굴림 창",
+        DESIGN_GROUP_LIST = "간단한 목록",
         CHOOSING_FMT = "%d명 선택 중",
         WINS_FMT = "%s 승리",
         CHOOSING_WORD = "선택 중",
@@ -338,6 +354,8 @@ local NEW = {
         WINNERS_FILTER = "표시: %s",
     },
     zhCN = {
+        DESIGN_GROUP_WINDOWS = "掷骰窗口",
+        DESIGN_GROUP_LIST = "紧凑列表",
         CHOOSING_FMT = "%d 人正在选择",
         WINS_FMT = "%s 获胜",
         CHOOSING_WORD = "选择中",
@@ -380,6 +398,8 @@ local NEW = {
         WINNERS_FILTER = "显示：%s",
     },
     zhTW = {
+        DESIGN_GROUP_WINDOWS = "擲骰視窗",
+        DESIGN_GROUP_LIST = "精簡清單",
         CHOOSING_FMT = "%d 人正在選擇",
         WINS_FMT = "%s 獲勝",
         CHOOSING_WORD = "選擇中",
@@ -428,5 +448,24 @@ for loc, strings in pairs(NEW) do
     local target = ns.Strings[loc]
     if target then
         for k, v in pairs(strings) do target[k] = v end
+    end
+end
+
+local ROW_NAMES = {
+    enUS = { "Sober Glass", "Editorial", "Gallery", "Blacksmith", "Poster", "Gilded Scroll", "Terminal", "Neon", "Swiss", "Soft Glass" },
+    esES = { "Cristal sobrio", "Editorial", "Galería", "Herrero", "Póster", "Pergamino dorado", "Terminal", "Neón", "Suizo", "Cristal suave" },
+    deDE = { "Schlichtes Glas", "Magazin", "Galerie", "Schmied", "Poster", "Goldene Schriftrolle", "Terminal", "Neon", "Schweizer Stil", "Weiches Glas" },
+    frFR = { "Verre sobre", "Éditorial", "Galerie", "Forgeron", "Affiche", "Parchemin doré", "Terminal", "Néon", "Style suisse", "Verre doux" },
+    itIT = { "Vetro sobrio", "Editoriale", "Galleria", "Fabbro", "Poster", "Pergamena dorata", "Terminale", "Neon", "Stile svizzero", "Vetro morbido" },
+    ptBR = { "Vidro sóbrio", "Editorial", "Galeria", "Ferreiro", "Pôster", "Pergaminho dourado", "Terminal", "Neon", "Estilo suíço", "Vidro suave" },
+    ruRU = { "Строгое стекло", "Журнал", "Галерея", "Кузнец", "Плакат", "Золотой свиток", "Терминал", "Неон", "Швейцарский стиль", "Мягкое стекло" },
+    koKR = { "차분한 유리", "매거진", "갤러리", "대장장이", "포스터", "황금 두루마리", "터미널", "네온", "스위스 스타일", "부드러운 유리" },
+    zhCN = { "简约玻璃", "杂志", "画廊", "铁匠", "海报", "金色卷轴", "终端", "霓虹", "瑞士风格", "柔和玻璃" },
+    zhTW = { "簡約玻璃", "雜誌", "畫廊", "鐵匠", "海報", "金色卷軸", "終端機", "霓虹", "瑞士風格", "柔和玻璃" },
+}
+for loc, list in pairs(ROW_NAMES) do
+    local target = ns.ThemeNames and ns.ThemeNames[loc]
+    if target then
+        for _, n in ipairs(list) do target[#target + 1] = n end
     end
 end
