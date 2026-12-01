@@ -1979,13 +1979,34 @@ function ns.PlayWinSound(key)
     if ns.WIN_SOUNDS[1] then pcall(PlaySound, ns.WIN_SOUNDS[1].id, "Master") end
 end
 
-local function TagTooltipName(tip, link, ilvl, quality)
+local TAGGED = "^|cff%x%x%x%x%x%x%(%d+%)|r "
+
+-- The level is kept on the name line by a hook on its SetText, so when the game or another addon rewrites the
+-- line the level goes back in the same frame (no flicker). The tag is cleared with the tooltip.
+local function TagTooltipName(tip, ilvl, quality)
     local line = tip.TextLeft1 or _G[(tip:GetName() or "") .. "TextLeft1"]
     if not (line and line.GetText and line.SetText) then return end
-    local text = line:GetText()
-    if type(text) ~= "string" or text == "" or text:find("^|cff%x%x%x%x%x%x%(%d+%)|r ") then return end
     local r, g, b = QualityColor(quality)
-    line:SetText(LevelTag(ilvl, r, g, b, "") .. " " .. text)
+    tip.brpTag = LevelTag(ilvl, r, g, b, "")
+    if not tip.brpHooked and hooksecurefunc then
+        tip.brpHooked = true
+        hooksecurefunc(line, "SetText", function(self, text)
+            if self.brpBusy or not tip.brpTag or type(text) ~= "string" or text == "" or text:find(TAGGED) then return end
+            self.brpBusy = true
+            self:SetText(tip.brpTag .. " " .. text)
+            self.brpBusy = false
+        end)
+        if tip.HookScript then
+            tip:HookScript("OnTooltipCleared", function() tip.brpTag = nil end)
+            tip:HookScript("OnHide", function() tip.brpTag = nil end)
+        end
+    end
+    local text = line:GetText()
+    if type(text) == "string" and text ~= "" and not text:find(TAGGED) then
+        line.brpBusy = true
+        line:SetText(tip.brpTag .. " " .. text)
+        line.brpBusy = false
+    end
 end
 
 local function TooltipLevel(tip, data)
@@ -1997,18 +2018,13 @@ local function TooltipLevel(tip, data)
     if not ilvl then return end
     local quality = C_Item and C_Item.GetItemInfo and select(3, C_Item.GetItemInfo(link))
     if db.tipIlvl then
-        TagTooltipName(tip, link, ilvl, quality)
-        -- other addons rewrite the name line after us: put the level back when they do
-        tip.brpLink = link
-        for _, delay in ipairs({ 0, 0.1 }) do
-            C_Timer.After(delay, function()
-                if tip.brpLink == link and tip.IsShown and tip:IsShown() then pcall(TagTooltipName, tip, link, ilvl, quality) end
-            end)
-        end
+        TagTooltipName(tip, ilvl, quality)
+    else
+        tip.brpTag = nil
     end
     if tip.brpData == data then return end
     tip.brpData = data
-    local added
+    local added = db.tipIlvl and true or nil
     if ns.IsWished(ItemID(link)) then
         tip:AddLine("|cffffd100★ " .. L.WISH_TIP .. "|r")
         added = true
