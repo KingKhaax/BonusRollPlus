@@ -157,7 +157,7 @@ local function MakeRow(id, title, titleES, p)
         icon = { x = 10, y = 11, size = 48, ring = 2, bgA = 0.4 },
         name = { x = 68, y = 8, w = 214, font = p.font, size = p.nameSize or 14, color = "q", flags = "OUTLINE", lines = 1, upper = p.upper },
         piece = { x = 68, y = 27, w = 214, font = p.font, size = 11, color = p.sub },
-        bind = { x = 68, y = 57, w = 214, font = p.font, size = 10, color = p.sub },
+        bind = { x = 68, y = 57, w = 112, font = p.font, size = 10, color = p.sub, lines = 1 },
         btn = btn, timer = timer,
         panel = { style = "flat", bg = p.bg, bgA = 0.88, border = p.border, borderA = p.borderA or 1, th = 1, ink = p.ink, hi = p.sel, title = p.sub, titleBg = p.border, titleBgA = 0.16, font = p.font, dx = 8, y = 0 },
     }

@@ -1289,7 +1289,7 @@ local function BuildGeneric(T)
     if T.bind then
         f.bind = Text(f, T.bind)
         if T.list then
-            f.value = Text(f, { x = 178, y = 27, w = 104, font = T.bind.font, size = T.bind.size, justify = "RIGHT", color = T.bind.color })
+            f.value = Text(f, { x = 184, y = 57, w = 98, font = T.bind.font, size = T.bind.size, justify = "RIGHT", color = T.bind.color })
         else
             f.value = Text(f, { x = 18, y = 84, w = 264, font = T.bind.font, size = T.bind.size, justify = "LEFT", color = T.bind.color })
         end
