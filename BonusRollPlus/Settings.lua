@@ -11,6 +11,19 @@ local PANEL, DARK, LINE = "#262626", "#0F0F0F", "#3A3A3A"
 
 local CHANGES = {
     {
+        v = "0.11.0", d = "01/12/2026",
+        en = {
+            "10 new compact list designs in a second, collapsible group of the Designs tab. They make a single list: one row per item, the level on the icon, the number of players per choice on the buttons, a tooltip with every roll and the winner in green.",
+            "Wishlist: Alt+click an item icon or /br wish [item] marks it with a star and a sound of your choice when it drops. The chat shows every choice sent and tells you when the time runs out without a choice.",
+            "The rolls list summarizes live who chose what and, from 5 players, has a scrollbar with the mouse wheel. The history is grouped by boss and searchable.",
+        },
+        es = {
+            "10 diseños nuevos de lista compacta en un segundo grupo desplegable de la pestaña Diseños. Forman una lista única: una fila por objeto, el nivel en el icono, el número de jugadores por elección en los botones, un tooltip con todas las tiradas y el ganador en verde.",
+            "Lista de deseos: Alt+clic en el icono de un objeto o /br wish [objeto] lo marca con una estrella y un sonido a tu elección cuando cae. El chat muestra cada elección enviada y avisa cuando el tiempo se acaba sin elegir.",
+            "La lista de tiradas resume en vivo quién eligió qué y, desde 5 jugadores, tiene barra de desplazamiento con la rueda del ratón. El historial se agrupa por jefe y se puede buscar.",
+        },
+    },
+    {
         v = "0.10.0", d = "26/11/2026",
         en = {
             "The item level now shows in brackets, in the quality colour, before the name of equipment in tooltips, chat, the roll window and the history. Tooltips also show the comparison with what you wear and the auction and disenchant value (TSM).",

@@ -172,3 +172,46 @@ ns.ChangelogL["0.10.0"] = {
         "設定依內容分成多個區段，歷史記錄可以只顯示你贏得的物品。",
     },
 }
+
+ns.ChangelogL["0.11.0"] = {
+    deDE = {
+        "10 neue kompakte Listendesigns in einer zweiten, ausklappbaren Gruppe der Designs-Registerkarte. Sie bilden eine einzige Liste: eine Zeile pro Gegenstand, die Stufe auf dem Symbol, die Zahl der Spieler pro Wahl auf den Knöpfen, ein Tooltip mit allen Würfen und der Gewinner in Grün.",
+        "Wunschliste: Alt+Klick auf ein Gegenstandssymbol oder /br wish [Gegenstand] markiert ihn mit einem Stern und einem wählbaren Ton, wenn er fällt. Der Chat zeigt jede gesendete Wahl und meldet, wenn die Zeit ohne Wahl abläuft.",
+        "Die Wurfliste fasst live zusammen, wie viele was gewählt haben, und hat ab 5 Spielern eine Bildlaufleiste mit Mausrad. Der Verlauf ist nach Boss gruppiert und durchsuchbar.",
+    },
+    frFR = {
+        "10 nouveaux designs de liste compacte dans un second groupe déroulant de l'onglet Designs. Ils forment une liste unique : une ligne par objet, le niveau sur l'icône, le nombre de joueurs par choix sur les boutons, une infobulle avec tous les jets et le gagnant en vert.",
+        "Liste de souhaits : Alt+clic sur l'icône d'un objet ou /br wish [objet] le marque d'une étoile et d'un son au choix quand il tombe. Le chat affiche chaque choix envoyé et prévient quand le temps s'écoule sans choix.",
+        "La liste des jets résume en direct qui a choisi quoi et, à partir de 5 joueurs, a une barre de défilement avec molette. L'historique est groupé par boss et consultable.",
+    },
+    itIT = {
+        "10 nuovi design di elenco compatto in un secondo gruppo comprimibile della scheda Design. Formano un unico elenco: una riga per oggetto, il livello sull'icona, il numero di giocatori per scelta sui pulsanti, un tooltip con tutti i tiri e il vincitore in verde.",
+        "Lista dei desideri: Alt+clic sull'icona di un oggetto o /br wish [oggetto] lo segna con una stella e un suono a scelta quando cade. La chat mostra ogni scelta inviata e avvisa quando il tempo scade senza scelta.",
+        "L'elenco dei tiri riassume dal vivo chi ha scelto cosa e, da 5 giocatori, ha una barra di scorrimento con rotellina. La cronologia è raggruppata per boss e si può cercare.",
+    },
+    ptBR = {
+        "10 novos designs de lista compacta em um segundo grupo recolhível da aba Designs. Eles formam uma lista única: uma linha por item, o nível no ícone, o número de jogadores por escolha nos botões, uma dica com todas as rolagens e o vencedor em verde.",
+        "Lista de desejos: Alt+clique no ícone de um item ou /br wish [item] o marca com uma estrela e um som à escolha quando cair. O chat mostra cada escolha enviada e avisa quando o tempo acaba sem escolha.",
+        "A lista de rolagens resume ao vivo quem escolheu o quê e, a partir de 5 jogadores, tem barra de rolagem com roda do mouse. O histórico é agrupado por chefe e pesquisável.",
+    },
+    ruRU = {
+        "10 новых дизайнов компактного списка во второй сворачиваемой группе вкладки «Дизайны». Они образуют единый список: строка на предмет, уровень на значке, число игроков по каждому выбору на кнопках, подсказка со всеми бросками и победитель зелёным.",
+        "Список желаний: Alt+клик по значку предмета или /br wish [предмет] отмечает его звездой и выбранным звуком при выпадении. Чат показывает каждый отправленный выбор и сообщает, если время вышло без выбора.",
+        "Список бросков сводит в реальном времени, кто что выбрал, и с 5 игроков получает полосу прокрутки с колесом мыши. История сгруппирована по боссам и доступна для поиска.",
+    },
+    koKR = {
+        "디자인 탭의 접을 수 있는 두 번째 그룹에 새 간단한 목록 디자인 10가지가 추가되었습니다. 아이템당 한 줄, 아이콘에 아이템 레벨, 버튼에 선택별 인원 수, 모든 굴림을 보여 주는 툴팁, 초록색 승자로 하나의 목록을 이룹니다.",
+        "희망 목록: 아이템 아이콘 Alt+클릭 또는 /br wish [아이템]으로 추가하면 나올 때 별 표시와 선택한 소리로 알려 줍니다. 채팅에 보낸 모든 선택이 표시되고, 선택 없이 시간이 끝나면 알려 줍니다.",
+        "굴림 목록이 누가 무엇을 선택했는지 실시간으로 요약하고, 5명부터 마우스 휠 스크롤 막대가 생깁니다. 기록은 우두머리별로 묶이고 검색할 수 있습니다.",
+    },
+    zhCN = {
+        "设计页新增可折叠的第二组：10 种紧凑列表设计。它们组成单一列表：每件物品一行、图标上显示物品等级、按钮上显示每种选择的人数、悬停提示显示所有掷骰，赢家以绿色显示。",
+        "心愿单：Alt+点击物品图标或输入 /br wish [物品] 即可添加，掉落时以星标和可选声音提醒。聊天会显示每一次发送的选择，并在超时未选择时提示。",
+        "掷骰列表实时汇总各人的选择，5 人以上出现滚动条并支持鼠标滚轮。历史记录按首领分组并可搜索。",
+    },
+    zhTW = {
+        "設計頁新增可摺疊的第二組：10 種精簡清單設計。它們組成單一清單：每件物品一行、圖示上顯示物品等級、按鈕上顯示每種選擇的人數、懸停提示顯示所有擲骰，贏家以綠色顯示。",
+        "願望清單：Alt+點擊物品圖示或輸入 /br wish [物品] 即可加入，掉落時以星標和可選聲音提醒。聊天會顯示每一次送出的選擇，並在逾時未選擇時提示。",
+        "擲骰清單即時彙總各人的選擇，5 人以上出現捲軸並支援滑鼠滾輪。歷史記錄依首領分組並可搜尋。",
+    },
+}

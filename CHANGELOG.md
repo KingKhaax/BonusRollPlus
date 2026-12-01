@@ -1,6 +1,6 @@
 # Cambios
 
-## Pendiente (sin publicar)
+## 0.11.0
 
 - Listas compactas como lista única: sin panel lateral, filas pegadas (hasta 6 a la vez), el nivel en la esquina del icono, tooltip al pasar el ratón con quién eligió qué y el ganador en verde dentro de la fila.
 - Lista de deseos: Alt+clic en el icono de un objeto (o /br wish [objeto]) lo añade o quita; cuando cae uno de tu lista la ventana lo marca con una estrella y suena un sonido a elegir, y el tooltip lo indica. /br wish lista los objetos.
