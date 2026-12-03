@@ -312,4 +312,10 @@ BonusRollPlusDB.nameMode = "first"
 assert(ns.DisplayName("Anta") == "Anta" and ns.DisplayName("Chahú Eldin") == "Chahú", "first name only")
 BonusRollPlusDB.nameMode = "full"
 ns.RefreshNames()
+local realUnitName = UnitName
+UnitName = function() return "Señora Connerty" end
+assert(ns.DisplayName("Señora") == "Señora Connerty", "full name given as one value")
+UnitName = function() return "Torvik", "Mataorko" end
+assert(ns.DisplayName("Torvik") == "Torvik Mataorko", "name and surname given as two values")
+UnitName = realUnitName
 print("names ok")

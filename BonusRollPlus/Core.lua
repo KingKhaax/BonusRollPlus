@@ -140,8 +140,9 @@ local function UnitFull(name)
     local prefix = IsInRaid and IsInRaid() and "raid" or "party"
     for i = 0, n do
         local first, surname = UnitName(i == 0 and "player" or prefix .. i)
-        if first == name and surname and surname ~= "" and surname ~= (GetRealmName and GetRealmName()) then
-            return name .. " " .. surname
+        if first then
+            if surname and surname ~= "" and surname ~= (GetRealmName and GetRealmName()) then first = first .. " " .. surname end
+            if first:sub(1, #name + 1) == name .. " " then return first end
         end
     end
 end
