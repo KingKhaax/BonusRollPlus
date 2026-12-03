@@ -1,6 +1,6 @@
 local ADDON, ns = ...
 
-local DEFAULTS = { scale = 1, showRolls = true, locked = false, v = 3, theme = "glass", maxVisible = 3, alpha = 1, showUpgrade = true, compact = true, showValue = true, sound = false, flash = true, closeDelay = 2, countdown = true, stackDir = "up", stackGap = 12, fontScale = 1, ultra = false, autoPass = false, autoPassMin = 10, autoGreed = false, autoGreedGold = 5, useBlizzard = false, autoRecipe = false, hideWon = false, tipIlvl = true, tipDelta = true, tipValue = true, chatIlvl = true, warnUse = true, warnTrade = true, winNotice = true, winSound = "epic", logChoices = true, wishNotice = true, wishSound = "legendary" }
+local DEFAULTS = { scale = 1, showRolls = true, locked = false, v = 3, theme = "glass", maxVisible = 3, alpha = 1, showUpgrade = true, compact = true, showValue = true, sound = false, flash = true, closeDelay = 2, countdown = true, stackDir = "up", stackGap = 12, fontScale = 1, ultra = false, autoPass = false, autoPassMin = 10, autoGreed = false, autoGreedGold = 5, useBlizzard = false, autoRecipe = false, hideWon = false, tipIlvl = true, tipDelta = true, tipValue = true, chatIlvl = true, warnUse = true, warnTrade = true, winNotice = true, winSound = "epic", logChoices = true, wishNotice = true, wishSound = "legendary", nameMode = "full" }
 local db
 
 local F_FRIZ = "Fonts\\FRIZQT__.TTF"
@@ -123,6 +123,35 @@ local function ShortName(name)
     name = name:match("^%s*(.-)%s*$")
     return Ambiguate and Ambiguate(name, "short") or name
 end
+
+-- Rolls are keyed by the unit's first name; the full name (name and surname) only arrives in the loot chat
+-- or as the second value of UnitName on this client.
+local fullNames = {}
+local function RememberName(member, raw)
+    if type(raw) ~= "string" then return end
+    raw = raw:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("|H.-|h%[?(.-)%]?|h", "%1"):gsub("%-", " ")
+    raw = raw:match("^%s*(.-)%s*$")
+    if raw:sub(1, #member + 1) == member .. " " then fullNames[member] = raw end
+end
+
+local function UnitFull(name)
+    if fullNames[name] then return fullNames[name] end
+    local n = GetNumGroupMembers and GetNumGroupMembers() or 0
+    local prefix = IsInRaid and IsInRaid() and "raid" or "party"
+    for i = 0, n do
+        local first, surname = UnitName(i == 0 and "player" or prefix .. i)
+        if first == name and surname and surname ~= "" and surname ~= (GetRealmName and GetRealmName()) then
+            return name .. " " .. surname
+        end
+    end
+end
+
+local function DisplayName(name, full)
+    name = tostring(name)
+    if db and db.nameMode == "first" then return name:match("^(%S+)") or name end
+    return full or UnitFull(name) or name
+end
+ns.DisplayName, ns.RememberName = DisplayName, RememberName
 
 local classCache = {}
 local TEST_CLASS = { Brannlor = "WARRIOR", Mirelle = "MAGE", Tuk = "SHAMAN", Zandri = "ROGUE", Lyssa = "PRIEST", Orwen = "DRUID", Ben = "HUNTER" }
@@ -745,10 +774,10 @@ local function RefreshPanel(f)
         end
     end
     if lead and lead.won and f.theme.list and f.bind then
-        f.bind:SetText("|cff7dff7d" .. string.format(L.WINS_FMT, lead.name) .. (lead.value and (" " .. lead.value) or "") .. "|r")
+        f.bind:SetText("|cff7dff7d" .. string.format(L.WINS_FMT, DisplayName(lead.name)) .. (lead.value and (" " .. lead.value) or "") .. "|r")
     end
     if lead and lead.won then
-        local who = "|TInterface\\Buttons\\UI-CheckBox-Check:14:14:0:-1|t " .. string.format(L.WINS_FMT, lead.name)
+        local who = "|TInterface\\Buttons\\UI-CheckBox-Check:14:14:0:-1|t " .. string.format(L.WINS_FMT, DisplayName(lead.name))
         p.title:SetText(who .. (lead.value and (" " .. lead.value) or ""))
     elseif #list > 0 then
         local parts = {}
@@ -802,7 +831,7 @@ local function RefreshPanel(f)
             SetKindIcon(row.icon, KIND[e.kind] or KIND.wait)
             row.icon:SetDesaturated(e.kind == "wait" or e.kind == "pass")
             SetClassIcon(row.dot, ClassOf(ShortName(e.name)))
-            row.name:SetText(e.name)
+            row.name:SetText(DisplayName(e.name))
             row.name:SetTextColor(ir, ig, ib)
             if e.kind == "pass" then
                 row.num:SetText("-")
@@ -812,6 +841,8 @@ local function RefreshPanel(f)
                 row.num:SetText(e.value or "")
             end
             local isLead = e == lead
+            local numW = row.num.GetStringWidth and row.num:GetStringWidth() or 0
+            row.name:SetWidth(math.max(96, PANEL_W - 72 - numW - (isLead and 19 or 0)))
             if isLead then row.num:SetTextColor(hr, hg, hb) else row.num:SetTextColor(ir, ig, ib) end
             local dim = (e.kind == "wait" or e.kind == "pass") and 0.55 or 1
             row.icon:SetAlpha(dim)
@@ -1222,7 +1253,7 @@ local function ShowRollTip(f)
             local k = KIND[e.kind] or KIND.wait
             right = "|T" .. k.file .. ":14:14:0:-1|t" .. ((e.value and (" " .. e.value)) or "")
         end
-        GameTooltip:AddDoubleLine((e.won and "|cff7dff7d✓|r " or "") .. e.name, right, c and c.r or 1, c and c.g or 1, c and c.b or 1, 0.9, 0.9, 0.9)
+        GameTooltip:AddDoubleLine((e.won and "|cff7dff7d✓|r " or "") .. DisplayName(e.name), right, c and c.r or 1, c and c.g or 1, c and c.b or 1, 0.9, 0.9, 0.9)
     end
     GameTooltip:Show()
 end
@@ -1546,7 +1577,7 @@ local function MarkWon(f, name, link)
     end
     if db.history then
         table.insert(db.history, {
-            t = time(), boss = (db.lastBoss and time() - (db.lastBoss.t or 0) < 1200) and db.lastBoss.name or nil, link = link, id = ItemID(link), ilvl = (ItemMeta(link)), q = ItemQuality(link), price = ItemSell(link), winner = name, kind = e.kind, value = e.value,
+            t = time(), boss = (db.lastBoss and time() - (db.lastBoss.t or 0) < 1200) and db.lastBoss.name or nil, link = link, id = ItemID(link), ilvl = (ItemMeta(link)), q = ItemQuality(link), price = ItemSell(link), winner = name, full = UnitFull(name), kind = e.kind, value = e.value,
             me = name == ShortName(UnitName("player")),
         })
         while #db.history > 100 do table.remove(db.history, 1) end
@@ -1605,6 +1636,7 @@ local function OnLootMessage(text)
         return
     end
     local name = MatchGroupName(ShortName(r.player))
+    RememberName(name, r.player)
     if r.type == "chose" then
         AddEntry(f, name, r.kind)
     elseif r.type == "rolled" then
@@ -2170,6 +2202,10 @@ local function HistoryItem(h)
     return link, ilvl
 end
 
+function ns.RefreshNames()
+    for _, f in ipairs(active) do RefreshPanel(f) end
+end
+
 function ns.GetHistoryEntries(n, minQuality, mineOnly, query)
     local out, list, picked = {}, db.history or {}, {}
     query = type(query) == "string" and query ~= "" and query:lower() or nil
@@ -2179,7 +2215,7 @@ function ns.GetHistoryEntries(n, minQuality, mineOnly, query)
         if (not minQuality or minQuality <= 0 or (h.q or 0) >= minQuality) and (not mineOnly or h.me) then
             local link, ilvl = HistoryItem(h)
             local boss = h.boss or L.HISTORY_OTHER
-            local hay = ((link and link:match("%[(.-)%]")) or "") .. " " .. tostring(h.winner) .. " " .. boss
+            local hay = ((link and link:match("%[(.-)%]")) or "") .. " " .. tostring(h.full or h.winner) .. " " .. boss
             if not query or hay:lower():find(query, 1, true) then
                 picked[#picked + 1] = { h = h, link = link, ilvl = ilvl, boss = boss }
             end
@@ -2192,7 +2228,8 @@ function ns.GetHistoryEntries(n, minQuality, mineOnly, query)
             lastBoss = p.boss
             out[#out + 1] = { header = true, text = "|cffffd100" .. p.boss .. "|r" }
         end
-        local who = h.me and ("|cff40ff40" .. tostring(h.winner) .. "|r") or tostring(h.winner)
+        local shown = DisplayName(h.winner, h.full)
+        local who = h.me and ("|cff40ff40" .. shown .. "|r") or shown
         local level = IsGear(p.link) and LevelTag(p.ilvl, QualityColor(h.q)) or ""
         local roll = h.value and (" (" .. h.value .. ")") or ""
         out[#out + 1] = {

@@ -1,5 +1,11 @@
 # Cambios
 
+## Pendiente (sin publicar)
+
+- La lista de tiradas, su tooltip, la línea del ganador y el historial muestran el nombre y apellido; en Ajustes se puede elegir «Solo el nombre».
+- Diseños de lista: el nivel va entre paréntesis a la izquierda del nombre y el valor del objeto ya no tapa el contador ni la fila siguiente.
+- El tooltip se ensancha al poner el nivel para no solaparse con la comparación.
+
 ## 0.11.1
 
 - Tooltips: el nombre del objeto ya no vibra de lado a lado cuando al lado sale la comparación con lo que llevas puesto; el addon no fuerza que el tooltip se recalcule.

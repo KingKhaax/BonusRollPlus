@@ -306,3 +306,10 @@ for loc, items in pairs(ns.ChangelogL["0.10.0"]) do assert(#items == 3, "0.10.0 
 for loc, items in pairs(ns.ChangelogL["0.11.0"]) do assert(#items == 3, "0.11.0 notes " .. loc) end
 for loc, items in pairs(ns.ChangelogL["0.11.1"]) do assert(#items == 3, "0.11.1 notes " .. loc) end
 print("0.11.1 ok")
+ns.RememberName("Anta", "Anta-Karana")
+assert(ns.DisplayName("Anta") == "Anta Karana", "full name by default")
+BonusRollPlusDB.nameMode = "first"
+assert(ns.DisplayName("Anta") == "Anta" and ns.DisplayName("Chahú Eldin") == "Chahú", "first name only")
+BonusRollPlusDB.nameMode = "full"
+ns.RefreshNames()
+print("names ok")

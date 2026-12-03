@@ -663,6 +663,20 @@ local function BuildSettings(tab)
     check(L.SHOW_UPGRADE, "showUpgrade", function(v) ns.SetShowUpgrade(v) end)
     check(L.SHOW_VALUE, "showValue", option("showValue"))
     check(L.COUNTDOWN, "countdown", option("countdown"))
+    do
+        local row = CreateFrame("Frame", nil, child)
+        row:SetSize(560, 28)
+        local lab = Label(row, L.NAME_MODE, 13, "#E8E8E8")
+        lab:SetPoint("LEFT", row, "LEFT", 24, 0)
+        local modes = { { key = "full", label = L.NAME_FULL }, { key = "first", label = L.NAME_FIRST } }
+        local pick = MakeDropdown(row, 200, 26, modes, function() return db().nameMode or "full" end, function(v)
+            ns.SetValue("nameMode", v)
+            ns.RefreshNames()
+        end)
+        pick:SetPoint("LEFT", row, "LEFT", 270, 0)
+        function row:Refresh() pick:Refresh() end
+        Add(row, 36)
+    end
 
     Section(L.SEC_TIPS)
     check(L.TIP_ILVL, "tipIlvl", function(v) ns.SetValue("tipIlvl", v) end, 30)

@@ -2,6 +2,9 @@ local ADDON, ns = ...
 
 local NEW = {
     enUS = {
+        NAME_MODE = "Names in the roll list",
+        NAME_FULL = "Name and surname",
+        NAME_FIRST = "First name only",
         HISTORY_SEARCH = "Search player, item or boss",
         HISTORY_OTHER = "Other loot",
         LOG_MANUAL = "You chose %s on %s.",
@@ -60,6 +63,9 @@ local NEW = {
         WINNERS_FILTER = "Show: %s",
     },
     esES = {
+        NAME_MODE = "Nombres en la lista de tiradas",
+        NAME_FULL = "Nombre y apellido",
+        NAME_FIRST = "Solo el nombre",
         HISTORY_SEARCH = "Buscar jugador, objeto o jefe",
         HISTORY_OTHER = "Otro botín",
         LOG_MANUAL = "Has elegido %s en %s.",
@@ -118,6 +124,9 @@ local NEW = {
         WINNERS_FILTER = "Mostrar: %s",
     },
     deDE = {
+        NAME_MODE = "Namen in der Würfelliste",
+        NAME_FULL = "Vor- und Nachname",
+        NAME_FIRST = "Nur der Vorname",
         HISTORY_SEARCH = "Spieler, Gegenstand oder Boss suchen",
         HISTORY_OTHER = "Sonstige Beute",
         LOG_MANUAL = "Du hast %s bei %s gewählt.",
@@ -176,6 +185,9 @@ local NEW = {
         WINNERS_FILTER = "Anzeigen: %s",
     },
     frFR = {
+        NAME_MODE = "Noms dans la liste des jets",
+        NAME_FULL = "Prénom et nom",
+        NAME_FIRST = "Prénom seul",
         HISTORY_SEARCH = "Chercher joueur, objet ou boss",
         HISTORY_OTHER = "Autre butin",
         LOG_MANUAL = "Vous avez choisi %s pour %s.",
@@ -234,6 +246,9 @@ local NEW = {
         WINNERS_FILTER = "Afficher : %s",
     },
     itIT = {
+        NAME_MODE = "Nomi nell'elenco dei tiri",
+        NAME_FULL = "Nome e cognome",
+        NAME_FIRST = "Solo il nome",
         HISTORY_SEARCH = "Cerca giocatore, oggetto o boss",
         HISTORY_OTHER = "Altro bottino",
         LOG_MANUAL = "Hai scelto %s per %s.",
@@ -292,6 +307,9 @@ local NEW = {
         WINNERS_FILTER = "Mostra: %s",
     },
     ptBR = {
+        NAME_MODE = "Nomes na lista de rolagens",
+        NAME_FULL = "Nome e sobrenome",
+        NAME_FIRST = "Só o nome",
         HISTORY_SEARCH = "Buscar jogador, item ou chefe",
         HISTORY_OTHER = "Outros saques",
         LOG_MANUAL = "Você escolheu %s em %s.",
@@ -350,6 +368,9 @@ local NEW = {
         WINNERS_FILTER = "Mostrar: %s",
     },
     ruRU = {
+        NAME_MODE = "Имена в списке бросков",
+        NAME_FULL = "Имя и фамилия",
+        NAME_FIRST = "Только имя",
         HISTORY_SEARCH = "Поиск игрока, предмета или босса",
         HISTORY_OTHER = "Прочая добыча",
         LOG_MANUAL = "Вы выбрали %s для %s.",
@@ -408,6 +429,9 @@ local NEW = {
         WINNERS_FILTER = "Показать: %s",
     },
     koKR = {
+        NAME_MODE = "굴림 목록의 이름",
+        NAME_FULL = "이름과 성",
+        NAME_FIRST = "이름만",
         HISTORY_SEARCH = "플레이어, 아이템, 우두머리 검색",
         HISTORY_OTHER = "기타 전리품",
         LOG_MANUAL = "%s을(를) %s에서 선택했습니다.",
@@ -466,6 +490,9 @@ local NEW = {
         WINNERS_FILTER = "표시: %s",
     },
     zhCN = {
+        NAME_MODE = "掷骰列表中的名字",
+        NAME_FULL = "名和姓",
+        NAME_FIRST = "仅名字",
         HISTORY_SEARCH = "搜索玩家、物品或首领",
         HISTORY_OTHER = "其他战利品",
         LOG_MANUAL = "你选择了 %s，物品：%s。",
@@ -524,6 +551,9 @@ local NEW = {
         WINNERS_FILTER = "显示：%s",
     },
     zhTW = {
+        NAME_MODE = "擲骰清單中的名字",
+        NAME_FULL = "名和姓",
+        NAME_FIRST = "僅名字",
         HISTORY_SEARCH = "搜尋玩家、物品或首領",
         HISTORY_OTHER = "其他戰利品",
         LOG_MANUAL = "你選擇了 %s，物品：%s。",
