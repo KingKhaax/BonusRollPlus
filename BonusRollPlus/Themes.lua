@@ -7,20 +7,20 @@ local F_ARIAL = "Fonts\\ARIALN.TTF"
 local function Cells(layout)
     local c, h, timerY, bindY = {}, 250, 208, 226
     if layout == "grid" then
-        c = { { 18, 96, 126, 44 }, { 156, 96, 126, 44 }, { 18, 148, 126, 44 }, { 156, 148, 126, 44 } }
+        c = { { 18, 96, 126, 44 }, { 156, 96, 126, 44 }, { 18, 148, 264, 44 } }
     elseif layout == "split" then
-        c = { { 18, 92, 126, 60 }, { 156, 92, 126, 60 }, { 18, 160, 126, 32 }, { 156, 160, 126, 32 } }
+        c = { { 18, 92, 126, 60 }, { 156, 92, 126, 60 }, { 18, 160, 264, 32 } }
     elseif layout == "row" then
-        c = { { 18, 94, 60, 62 }, { 86, 94, 60, 62 }, { 154, 94, 60, 62 }, { 222, 94, 60, 62 } }
+        c = { { 18, 94, 82, 62 }, { 109, 94, 82, 62 }, { 200, 94, 82, 62 } }
         h, timerY, bindY = 214, 176, 192
     elseif layout == "stack" then
-        c = { { 18, 92, 264, 28 }, { 18, 123, 264, 28 }, { 18, 154, 264, 28 }, { 18, 185, 264, 28 } }
-        h, timerY, bindY = 262, 226, 242
+        c = { { 18, 92, 264, 28 }, { 18, 123, 264, 28 }, { 18, 154, 264, 28 } }
+        h, timerY, bindY = 231, 195, 211
     elseif layout == "ring" then
-        c = { { 27, 94, 48, 48 }, { 93, 94, 48, 48 }, { 159, 94, 48, 48 }, { 225, 94, 48, 48 } }
+        c = { { 51, 94, 48, 48 }, { 126, 94, 48, 48 }, { 201, 94, 48, 48 } }
         h, timerY, bindY = 220, 182, 198
     else
-        c = { { 18, 94, 60, 44 }, { 86, 94, 60, 44 }, { 154, 94, 60, 44 }, { 222, 94, 60, 44 } }
+        c = { { 18, 94, 82, 44 }, { 109, 94, 82, 44 }, { 200, 94, 82, 44 } }
         h, timerY, bindY = 198, 160, 176
     end
     return c, h, timerY, bindY
@@ -41,7 +41,7 @@ local function Make(id, title, titleES, p)
     elseif p.layout == "ring" then label, labelSize = "below", 10
     elseif p.layout == "rail" then label = "none" end
     local fill = {}
-    for _, k in ipairs({ "need", "greed", "de", "pass" }) do fill[k] = p.bfill end
+    for _, k in ipairs({ "need", "greed", "pass" }) do fill[k] = p.bfill end
     local btn = {
         shape = p.layout == "ring" and "circle" or "rect", label = label, iconSize = p.layout == "ring" and 26 or 24,
         labelFont = p.font, labelSize = labelSize, ink = p.ink, upper = p.upper,
@@ -138,26 +138,26 @@ local function MakeRow(id, title, titleES, p)
         for _, o in ipairs(p.orn(W, H)) do ops[#ops + 1] = o end
     end
     local fill = {}
-    for _, k in ipairs({ "need", "greed", "de", "pass" }) do fill[k] = p.bfill end
+    for _, k in ipairs({ "need", "greed", "pass" }) do fill[k] = p.bfill end
     local btn = {
         shape = p.round and "circle" or "rect", label = "none", iconSize = 20, count = true, countSize = 11,
         labelFont = p.font, ink = p.ink, upper = p.upper,
-        cells = { { 292, 24, 34, 38 }, { 332, 24, 34, 38 }, { 372, 24, 34, 38 }, { 412, 24, 34, 38 } },
+        cells = { { 332, 24, 34, 38 }, { 372, 24, 34, 38 }, { 412, 24, 34, 38 } },
         fill = fill, fillA = p.bfa, border = p.bborder, borderA = p.bba, th = p.round and 2 or 1,
         sel = p.sel, selA = p.sela, selInk = p.selInk,
     }
     local timer
     if p.blocks then
-        timer = { kind = "blocks", x = 68, y = 48, w = 214, h = 6, n = 14, gap = 2, fill = p.bar, dim = p.track }
+        timer = { kind = "blocks", x = 68, y = 48, w = 254, h = 6, n = 14, gap = 2, fill = p.bar, dim = p.track }
     else
-        timer = { kind = "bar", x = 68, y = 48, w = 214, h = 6, fill = p.bar, track = p.track, trackA = p.tracka or 0.4, spark = p.spark }
+        timer = { kind = "bar", x = 68, y = 48, w = 254, h = 6, fill = p.bar, track = p.track, trackA = p.tracka or 0.4, spark = p.spark }
     end
     return {
         id = id, title = title, titleES = titleES, w = W, h = H, ops = ops, list = true,
         icon = { x = 10, y = 11, size = 48, ring = 2, bgA = 0.4 },
-        name = { x = 68, y = 8, w = 214, font = p.font, size = p.nameSize or 14, color = "q", flags = "OUTLINE", lines = 1, upper = p.upper },
-        piece = { x = 68, y = 27, w = 214, font = p.font, size = 11, color = p.sub },
-        bind = { x = 68, y = 57, w = 112, font = p.font, size = 10, color = p.sub, lines = 1 },
+        name = { x = 68, y = 8, w = 254, font = p.font, size = p.nameSize or 14, color = "q", flags = "OUTLINE", lines = 1, upper = p.upper },
+        piece = { x = 68, y = 27, w = 254, font = p.font, size = 11, color = p.sub },
+        bind = { x = 68, y = 57, w = 152, font = p.font, size = 10, color = p.sub, lines = 1 },
         btn = btn, timer = timer,
         panel = { style = "flat", bg = p.bg, bgA = 0.88, border = p.border, borderA = p.borderA or 1, th = 1, ink = p.ink, hi = p.sel, title = p.sub, titleBg = p.border, titleBgA = 0.16, font = p.font, dx = 8, y = 0 },
     }

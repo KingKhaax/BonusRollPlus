@@ -3,7 +3,7 @@
 <h1 align="center">BonusRoll Plus</h1>
 
 <p align="center"><b>The WoW loot roll window, in frosted glass.</b><br>
-An addon for World of Warcraft Forever that replaces the Need, Greed, Disenchant and Pass window with a translucent panel showing the item level, the gear slot and everyone's rolls right next to it.</p>
+An addon for World of Warcraft Forever that replaces the Need, Greed and Pass window with a translucent panel showing the item level, the gear slot and everyone's rolls right next to it.</p>
 
 <p align="center"><img src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_dice_01.jpg" width="40" height="40" align="absmiddle"> <img src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_coin_01.jpg" width="40" height="40" align="absmiddle"> <img src="https://wow.zamimg.com/images/wow/icons/large/inv_enchant_disenchant.jpg" width="40" height="40" align="absmiddle"> <img src="https://wow.zamimg.com/images/wow/icons/large/spell_chargenegative.jpg" width="40" height="40" align="absmiddle"></p>
 
@@ -17,7 +17,7 @@ The game's own roll window is small and tells you almost nothing. With BonusRoll
 |---|---|
 | <img src="https://wow.zamimg.com/images/wow/icons/large/inv_helmet_01.jpg" width="28" height="28" align="absmiddle"> | **The item name** in its quality colour, with **the item level in brackets** next to it |
 | <img src="https://wow.zamimg.com/images/wow/icons/large/inv_shoulder_01.jpg" width="28" height="28" align="absmiddle"> | **The slot it belongs to**, for example `Head · Plate` or `Shoulder · Mail` |
-| <img src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_dice_01.jpg" width="28" height="28" align="absmiddle"> | **Need**, <img src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_coin_01.jpg" width="28" height="28" align="absmiddle"> **Greed**, <img src="https://wow.zamimg.com/images/wow/icons/large/inv_enchant_disenchant.jpg" width="28" height="28" align="absmiddle"> **Disenchant** and <img src="https://wow.zamimg.com/images/wow/icons/large/spell_chargenegative.jpg" width="28" height="28" align="absmiddle"> **Pass** as four labelled buttons. The ones you can't pick are dimmed and the tooltip says why |
+| <img src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_dice_01.jpg" width="28" height="28" align="absmiddle"> | **Need**, <img src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_coin_01.jpg" width="28" height="28" align="absmiddle"> **Greed** and <img src="https://wow.zamimg.com/images/wow/icons/large/spell_chargenegative.jpg" width="28" height="28" align="absmiddle"> **Pass** as three labelled buttons. The ones you can't pick are dimmed and the tooltip says why |
 | <img src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_note_01.jpg" width="28" height="28" align="absmiddle"> | **A small side window with every player's roll**, in their class colour, with a crown on whoever is winning |
 | <img src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_gear_01.jpg" width="28" height="28" align="absmiddle"> | **A timer bar** that empties while you decide |
 | <img src="https://wow.zamimg.com/images/wow/icons/large/inv_letter_15.jpg" width="28" height="28" align="absmiddle"> | **Update notice**: if you meet someone with a newer version, the addon tells you |

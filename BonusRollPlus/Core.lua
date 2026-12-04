@@ -18,26 +18,22 @@ local LOCALE_FONT = { ruRU = true, koKR = true, zhCN = true, zhTW = true }
 local KINDS = {
     { key = "need", roll = 1, label = NEED or "Need", atlas = "lootroll-toast-icon-need-up", file = "Interface\\Buttons\\UI-GroupLoot-Dice-Up", wax = { 0.78, 0.17, 0.13 } },
     { key = "greed", roll = 2, label = GREED or "Greed", atlas = "lootroll-toast-icon-greed-up", file = "Interface\\Buttons\\UI-GroupLoot-Coin-Up", wax = { 0.82, 0.62, 0.17 } },
-    { key = "de", roll = 3, label = ROLL_DISENCHANT or "Disenchant", atlas = "lootroll-toast-icon-disenchant-up", file = "Interface\\Buttons\\UI-GroupLoot-DE-Up", wax = { 0.5, 0.3, 0.7 } },
     { key = "pass", roll = 0, label = ns.Strings[ns.locale].PASS or PASS or "Pass", atlas = "lootroll-toast-icon-pass-up", file = "Interface\\Buttons\\UI-GroupLoot-Pass-Up", wax = { 0.33, 0.29, 0.26 } },
 }
 local KIND = {}
 for _, k in ipairs(KINDS) do KIND[k.key] = k end
 KIND.wait = { key = "wait", atlas = KIND.need.atlas, file = KIND.need.file }
 
-local RANK = { need = 1, de = 2, greed = 3, pass = 4, wait = 5 }
+local RANK = { need = 1, greed = 2, pass = 3, wait = 4 }
 
 local SPECS = {
     { "LOOT_ROLL_ROLLED_NEED", "rolled", "need", { "value", "link", "player" } },
     { "LOOT_ROLL_ROLLED_GREED", "rolled", "greed", { "value", "link", "player" } },
-    { "LOOT_ROLL_ROLLED_DE", "rolled", "de", { "value", "link", "player" } },
     { "LOOT_ROLL_NEED_SELF", "chose", "need", { "link" }, true },
     { "LOOT_ROLL_GREED_SELF", "chose", "greed", { "link" }, true },
-    { "LOOT_ROLL_DISENCHANT_SELF", "chose", "de", { "link" }, true },
     { "LOOT_ROLL_PASSED_SELF", "chose", "pass", { "link" }, true },
     { "LOOT_ROLL_NEED", "chose", "need", { "player", "link" } },
     { "LOOT_ROLL_GREED", "chose", "greed", { "player", "link" } },
-    { "LOOT_ROLL_DISENCHANT", "chose", "de", { "player", "link" } },
     { "LOOT_ROLL_PASSED", "chose", "pass", { "player", "link" } },
     { "LOOT_ROLL_YOU_WON", "won", nil, { "link" }, true },
     { "LOOT_ROLL_WON", "won", nil, { "player", "link" } },
@@ -422,11 +418,9 @@ local function ValueInfo(link, f)
     if bis then parts[#parts + 1] = "|cffffd100" .. (bis == 1 and "BiS" or ("BiS #" .. bis)) .. "|r" end
     local vendor = type(sell) == "number" and sell > 0 and sell or nil
     local auction = TsmValue("DBMarket", id)
-    local destroy = f and f.canDE and TsmValue("Destroy", id) or nil
     if vendor then parts[#parts + 1] = FormatMoney(vendor) end
     if auction then parts[#parts + 1] = Tag("Interface\\MINIMAP\\TRACKING\\Auctioneer", 12, -1) .. " " .. FormatMoney(auction) end
-    if destroy then parts[#parts + 1] = Tag("Interface\\Buttons\\UI-GroupLoot-DE-Up", 12, -1) .. " " .. FormatMoney(destroy) end
-    if not vendor and not auction and not destroy and type(sell) == "number" and sell == 0 then
+    if not vendor and not auction and type(sell) == "number" and sell == 0 then
         parts[#parts + 1] = "|cff9a9a9a" .. L.NO_SELL .. "|r"
     end
     if #parts == 0 then return nil end
@@ -547,8 +541,8 @@ local THEMES = {
         bind = { x = 18, y = 226, w = 264, font = F_FRIZ, size = 11, color = "#BFD0FF" },
         btn = {
             shape = "rect", label = "inside", iconSize = 24, labelFont = F_FRIZ, labelSize = 13, ink = "#FFFFFF",
-            cells = { { 18, 96, 126, 44 }, { 156, 96, 126, 44 }, { 18, 148, 126, 44 }, { 156, 148, 126, 44 } },
-            fill = { need = "#FFFFFF", greed = "#FFFFFF", de = "#FFFFFF", pass = "#FFFFFF" }, fillA = 0.12,
+            cells = { { 18, 96, 126, 44 }, { 156, 96, 126, 44 }, { 18, 148, 264, 44 } },
+            fill = { need = "#FFFFFF", greed = "#FFFFFF", pass = "#FFFFFF" }, fillA = 0.12,
             border = "#FFFFFF", borderA = 0.32, th = 1, sel = "#8FB2FF", selA = 0.55,
         },
         timer = { kind = "bar", x = 18, y = 208, w = 264, h = 6, fill = "#8FB2FF", track = "#FFFFFF", trackA = 0.16 },
@@ -761,7 +755,7 @@ local function RefreshPanel(f)
     end
     if not lead then
         for _, e in ipairs(list) do
-            if (e.kind == "need" or e.kind == "greed" or e.kind == "de") and e.value then lead = e break end
+            if (e.kind == "need" or e.kind == "greed") and e.value then lead = e break end
         end
     end
     local counts, waiting = {}, 0
@@ -782,7 +776,7 @@ local function RefreshPanel(f)
         p.title:SetText(who .. (lead.value and (" " .. lead.value) or ""))
     elseif #list > 0 then
         local parts = {}
-        for _, k in ipairs({ "need", "greed", "de", "pass" }) do
+        for _, k in ipairs({ "need", "greed", "pass" }) do
             if counts[k] then parts[#parts + 1] = "|T" .. KIND[k].file .. ":14:14:0:-1|t " .. counts[k] end
         end
         if waiting > 0 then parts[#parts + 1] = string.format(L.CHOOSING_FMT, waiting) end
@@ -1321,7 +1315,7 @@ local function BuildGeneric(T)
     if T.bind then
         f.bind = Text(f, T.bind)
         if T.list then
-            f.value = Text(f, { x = 184, y = 57, w = 98, font = T.bind.font, size = T.bind.size, justify = "RIGHT", color = T.bind.color })
+            f.value = Text(f, { x = 224, y = 57, w = 98, font = T.bind.font, size = T.bind.size, justify = "RIGHT", color = T.bind.color })
         else
             f.value = Text(f, { x = 18, y = 84, w = 264, font = T.bind.font, size = T.bind.size, justify = "LEFT", color = T.bind.color })
         end
@@ -1457,7 +1451,7 @@ local function Setup(f, data)
     rollToken = rollToken + 1
     f.token = rollToken
     f.deadline = GetTime() + (f.rollTime or 60000) / 1000 + 10
-    f.canDE, f.canGreed, f.canNeed = data.canDE, data.canGreed, data.canNeed
+    f.canGreed, f.canNeed = data.canGreed, data.canNeed
     f.autoDone, f.expired, f.logged, f.wishDone = nil, nil, nil, nil
     ApplyFontScale(f)
     f.chosen, f.entries = nil, nil
@@ -1520,9 +1514,6 @@ local function Setup(f, data)
         elseif k == "greed" then
             ok = data.canGreed
             btn.reason = data.reasonGreed
-        elseif k == "de" then
-            ok = data.canDE
-            btn.reason = data.reasonDE
         end
         btn:Paint(ok and true or false)
     end
@@ -1823,14 +1814,14 @@ local function OnStartRoll(rollID, rollTime)
     for _, delay in ipairs({ 0, 0.2, 0.6, 1.5 }) do C_Timer.After(delay, HideBlizzard) end
     if not GetLootRollItemInfo then return end
     HideBlizzard()
-    local texture, name, _, quality, bop, canNeed, canGreed, canDE, reasonNeed, reasonGreed, reasonDE = GetLootRollItemInfo(rollID)
+    local texture, name, _, quality, bop, canNeed, canGreed, _, reasonNeed, reasonGreed = GetLootRollItemInfo(rollID)
     if not name then return end
     if db.sound then pcall(PlaySound, (SOUNDKIT and SOUNDKIT.READY_CHECK) or 8960) end
     local f = Acquire()
     local ok, err = pcall(Setup, f, {
         rollID = rollID, rollTime = rollTime, link = GetLootRollItemLink(rollID), texture = texture, name = name,
-        quality = quality, bop = bop, canNeed = canNeed, canGreed = canGreed, canDE = canDE,
-        reasonNeed = reasonNeed, reasonGreed = reasonGreed, reasonDE = reasonDE,
+        quality = quality, bop = bop, canNeed = canNeed, canGreed = canGreed,
+        reasonNeed = reasonNeed, reasonGreed = reasonGreed,
     })
     if not ok then
         f.pooled = nil
@@ -1904,7 +1895,7 @@ local function RunTest()
             if name then
                 shown = shown + 1
                 local f = Acquire()
-                Setup(f, { fake = true, rollTime = 90000, link = link, texture = tex, name = name, quality = quality, bop = true, canNeed = shown ~= 3, reasonNeed = shown == 3 and 1 or nil, canGreed = true, canDE = shown == 2 })
+                Setup(f, { fake = true, rollTime = 90000, link = link, texture = tex, name = name, quality = quality, bop = true, canNeed = shown ~= 3, reasonNeed = shown == 3 and 1 or nil, canGreed = true })
                 for k, e in ipairs(FAKE_NAMES) do
                     C_Timer.After(1 + k * 1.2 + shown * 0.4, function()
                         if f.fake and f.entries then
@@ -2082,10 +2073,9 @@ local function TooltipLevel(tip, data)
     end
     if db.tipValue then
         local id = ItemID(link)
-        local auction, destroy = TsmValue("DBMarket", id), TsmValue("Destroy", id)
+        local auction = TsmValue("DBMarket", id)
         local parts = {}
         if auction then parts[#parts + 1] = Tag("Interface\\MINIMAP\\TRACKING\\Auctioneer", 12, -1) .. " " .. FormatMoney(auction) end
-        if destroy then parts[#parts + 1] = Tag("Interface\\Buttons\\UI-GroupLoot-DE-Up", 12, -1) .. " " .. FormatMoney(destroy) end
         if #parts > 0 then
             tip:AddLine(L.TIP_VALUE_LINE .. ": " .. table.concat(parts, "   "), 1, 1, 1)
             added = true

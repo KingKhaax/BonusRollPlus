@@ -2,6 +2,7 @@
 
 ## Pendiente (sin publicar)
 
+- Quitado el botón de desencantar (WoW Forever no lo tiene) y el valor al desencantar en la ventana y en los tooltips; los demás botones ocupan su hueco.
 - La lista de tiradas, su tooltip, la línea del ganador y el historial muestran el nombre y apellido; en Ajustes se puede elegir «Solo el nombre».
 - Diseños de lista: el nivel va entre paréntesis a la izquierda del nombre y el valor del objeto ya no tapa el contador ni la fila siguiente.
 - El tooltip se ensancha al poner el nivel para no solaparse con la comparación.
