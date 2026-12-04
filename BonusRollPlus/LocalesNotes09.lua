@@ -258,3 +258,46 @@ ns.ChangelogL["0.11.1"] = {
         "物品等級現在出現在更多聊天頻道中，遊戲尚未識別的物品會為此被載入。",
     },
 }
+
+ns.ChangelogL["0.12.0"] = {
+    deDE = {
+        "Die Würfelliste zeigt jetzt Vor- und Nachnamen. In den Einstellungen kann man auf „Nur der Vorname“ umstellen.",
+        "Die Schaltfläche zum Entzaubern und der Entzauberwert wurden entfernt, da WoW Forever sie nicht hat. Die übrigen Schaltflächen nutzen den Platz.",
+        "Behoben: In den Listendesigns steht die Stufe vor dem Namen, der Preis verdeckt weder Timer noch Namen, und der Tooltip überlappt den Vergleich nicht mehr.",
+    },
+    frFR = {
+        "La liste des jets affiche désormais le prénom et le nom. Les réglages permettent de choisir « Prénom seul ».",
+        "Le bouton de désenchantement et la valeur en désenchantement ont été retirés, WoW Forever ne les ayant pas. Les autres boutons occupent la place.",
+        "Corrigé : dans les designs de liste, le niveau précède le nom, le prix ne couvre plus le minuteur ni le nom, et l'infobulle ne chevauche plus la comparaison.",
+    },
+    itIT = {
+        "L'elenco dei tiri ora mostra nome e cognome. Nelle impostazioni si può scegliere «Solo il nome».",
+        "Rimossi il pulsante Disincanta e il valore al disincanto, perché WoW Forever non li ha. Gli altri pulsanti occupano lo spazio.",
+        "Corretto: nei design a elenco il livello precede il nome, il prezzo non copre più il timer né il nome, e il tooltip non si sovrappone più al confronto.",
+    },
+    ptBR = {
+        "A lista de rolagens agora mostra nome e sobrenome. Nas opções é possível escolher «Só o nome».",
+        "O botão de desencantar e o valor ao desencantar foram removidos, pois o WoW Forever não os tem. Os outros botões ocupam o espaço.",
+        "Corrigido: nos designs de lista o nível vem antes do nome, o preço não cobre mais o contador nem o nome, e a dica não se sobrepõe mais à comparação.",
+    },
+    ruRU = {
+        "Список бросков теперь показывает имя и фамилию. В настройках можно выбрать «Только имя».",
+        "Убраны кнопка распыления и цена распыления: в WoW Forever их нет. Остальные кнопки заняли это место.",
+        "Исправлено: в списочных дизайнах уровень стоит перед названием, цена не закрывает таймер и название, а подсказка не накладывается на сравнение.",
+    },
+    koKR = {
+        "굴림 목록에 이제 이름과 성이 표시됩니다. 설정에서 '이름만'을 선택할 수 있습니다.",
+        "WoW Forever에는 없는 마력 추출 버튼과 마력 추출 가치를 제거했습니다. 남은 버튼이 그 자리를 채웁니다.",
+        "수정: 목록 디자인에서 아이템 레벨이 이름 앞에 표시되고, 가격이 타이머나 이름을 가리지 않으며, 툴팁이 비교 창과 겹치지 않습니다.",
+    },
+    zhCN = {
+        "掷骰列表现在显示名和姓。可在设置中改为“仅名字”。",
+        "移除了分解按钮和分解价值，因为 WoW Forever 没有分解掷骰。其余按钮填补了位置。",
+        "修复：列表设计中物品等级显示在名称前，价格不再遮挡计时器或名称，提示框也不再与对比框重叠。",
+    },
+    zhTW = {
+        "擲骰清單現在顯示名和姓。可在設定中改為「僅名字」。",
+        "移除了分解按鈕和分解價值，因為 WoW Forever 沒有分解擲骰。其餘按鈕填補了位置。",
+        "修復：清單設計中物品等級顯示在名稱前，價格不再遮擋計時器或名稱，提示框也不再與比較框重疊。",
+    },
+}

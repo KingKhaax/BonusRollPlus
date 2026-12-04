@@ -318,4 +318,6 @@ assert(ns.DisplayName("Señora") == "Señora Connerty", "full name given as one 
 UnitName = function() return "Torvik", "Mataorko" end
 assert(ns.DisplayName("Torvik") == "Torvik Mataorko", "name and surname given as two values")
 UnitName = realUnitName
+for loc, items in pairs(ns.ChangelogL["0.12.0"]) do assert(#items == 3, "0.12.0 notes " .. loc) end
 print("names ok")
+print("0.12.0 ok")

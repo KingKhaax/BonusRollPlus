@@ -11,6 +11,19 @@ local PANEL, DARK, LINE = "#262626", "#0F0F0F", "#3A3A3A"
 
 local CHANGES = {
     {
+        v = "0.12.0", d = "04/12/2026",
+        en = {
+            "The rolls list now shows name and surname. In the settings you can switch to first name only.",
+            "The Disenchant button and the disenchant value are gone, because WoW Forever does not have them. The other buttons take the space.",
+            "Fixed: in the list designs the level goes before the name, the price no longer covers the timer or the name, and the tooltip no longer overlaps the comparison.",
+        },
+        es = {
+            "La lista de tiradas muestra ahora nombre y apellido. En los ajustes puedes elegir solo el nombre.",
+            "Quitados el botón de desencantar y el valor al desencantar, porque WoW Forever no los tiene. Los demás botones ocupan su hueco.",
+            "Arreglado: en los diseños de lista el nivel va delante del nombre, el precio ya no tapa el contador ni el nombre, y el tooltip ya no se solapa con la comparación.",
+        },
+    },
+    {
         v = "0.11.1", d = "01/12/2026",
         en = {
             "Fixed: the name in an item tooltip shook from side to side when the comparison with what you wear showed next to it. It now stays still.",

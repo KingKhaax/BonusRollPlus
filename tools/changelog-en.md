@@ -1,9 +1,15 @@
-## 0.11.1 - Steadier item tooltips
+## 0.12.0 - Full names and a cleaner roll window
+
+### New
+- The rolls list, its tooltip, the winner line and the history now show **name and surname**. In the settings you can switch to **first name only**.
+
+### Changed
+- The **Disenchant button is gone**, because WoW Forever does not have it, and so is the disenchant value in the window and in tooltips. The other buttons take the space in all 20 designs.
 
 ### Fixes
-- **The name in an item tooltip no longer shakes from side to side.** It happened when the comparison with what you wear showed next to it; the addon no longer forces the tooltip to recalculate, so it stays still.
-- The **item level stays on the name line** even if another addon rewrites that line, without flicker.
-- The item level shows in **more chat channels** (yell, emote, officer, instance, whispers and general channels), and items the game does not know yet are loaded so they get their level.
+- In the compact list designs the **item level shows in brackets before the name**.
+- In the compact list designs the **item value no longer covers the timer or the next row**.
+- The item tooltip gets wider when the level is added, so the name **no longer overlaps the comparison tooltip**.
 
 ### Also
 - Translated into all 11 languages.
