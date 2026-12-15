@@ -1,5 +1,10 @@
 # Cambios
 
+## Pendiente (sin publicar)
+
+- Las ventanas con ganador no se cierran mientras tienes el ratón encima y el tooltip del objeto sigue saliendo.
+- El ganador lleva una corona en el tooltip de tiradas (antes salía un «?» verde) y los deseados una estrella dibujada.
+
 ## 0.12.0
 
 - La lista de tiradas, su tooltip, la línea del ganador y el historial muestran el nombre y apellido; en Ajustes se puede elegir «Solo el nombre».

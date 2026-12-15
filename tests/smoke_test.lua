@@ -321,3 +321,9 @@ UnitName = realUnitName
 for loc, items in pairs(ns.ChangelogL["0.12.0"]) do assert(#items == 3, "0.12.0 notes " .. loc) end
 print("names ok")
 print("0.12.0 ok")
+do
+    local before = #timers
+    ns.CloseWhenLeft({ token = 1, IsShown = function() return true end, IsMouseOver = function() return true end }, 1)
+    assert(#timers == before + 1, "a hovered window waits instead of closing")
+    print("hover ok")
+end

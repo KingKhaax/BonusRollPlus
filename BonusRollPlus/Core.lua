@@ -678,6 +678,18 @@ local function UpdateEndBtn()
     if endBtn then endBtn:SetShown(any) end
 end
 
+-- A finished window stays while the mouse is on it, so its tooltips can still be read.
+local function CloseWhenLeft(f, token)
+    if f.token ~= token then return end
+    if f.IsMouseOver and f:IsShown() and f:IsMouseOver() == true then
+        C_Timer.After(0.5, function() CloseWhenLeft(f, token) end)
+    else
+        Release(f)
+    end
+end
+
+ns.CloseWhenLeft = CloseWhenLeft
+
 function Release(f)
     if f.pooled then return end
     f.pooled = true
@@ -1001,7 +1013,7 @@ local function NewFrame(T)
             self.expired = true
             local token = self.token
             C_Timer.After(12, function()
-                if self.token == token and not self.closingSoon then Release(self) end
+                if not self.closingSoon then CloseWhenLeft(self, token) end
             end)
         end
     end)
@@ -1248,7 +1260,7 @@ local function ShowRollTip(f)
             local k = KIND[e.kind] or KIND.wait
             right = "|T" .. k.file .. ":14:14:0:-1|t" .. ((e.value and (" " .. e.value)) or "")
         end
-        GameTooltip:AddDoubleLine((e.won and "|cff7dff7d✓|r " or "") .. DisplayName(e.name), right, c and c.r or 1, c and c.g or 1, c and c.b or 1, 0.9, 0.9, 0.9)
+        GameTooltip:AddDoubleLine((e.won and "|TInterface\\GroupFrame\\UI-Group-LeaderIcon:16:16:0:0|t " or "") .. DisplayName(e.name), right, c and c.r or 1, c and c.g or 1, c and c.b or 1, 0.9, 0.9, 0.9)
     end
     GameTooltip:Show()
 end
@@ -1293,7 +1305,7 @@ local function BuildGeneric(T)
     f.iconHit:SetScript("OnEnter", function(self)
         if not f.link then return end
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-        if f.rollID and not f.fake and GameTooltip.SetLootRollItem then
+        if f.rollID and not (f.fake or f.closingSoon or f.expired) and GameTooltip.SetLootRollItem then
             GameTooltip:SetLootRollItem(f.rollID)
         else
             GameTooltip:SetHyperlink(f.link)
@@ -1590,7 +1602,7 @@ local function MarkWon(f, name, link)
     local token = f.token
     f.closingSoon = true
     C_Timer.After(AwardDelay(), function()
-        if f.token == token and f.closingSoon then Release(f) end
+        if f.closingSoon then CloseWhenLeft(f, token) end
     end)
 end
 
@@ -1599,7 +1611,7 @@ local function ReleaseAfterAward(f)
     f.closingSoon = true
     local token = f.token
     C_Timer.After(AwardDelay(), function()
-        if f.token == token and f.closingSoon then Release(f) end
+        if f.closingSoon then CloseWhenLeft(f, token) end
     end)
 end
 
@@ -1787,7 +1799,7 @@ end
 local function ApplyWish(f)
     if f.wishDone or not f.itemID or not ns.IsWished(f.itemID) then return end
     f.wishDone = true
-    if f.bind then f.bind:SetText("|cffffd100★ " .. L.WISH_TAG .. "|r") end
+    if f.bind then f.bind:SetText("|cffffd100|TInterface\\TargetingFrame\\UI-RaidTargetingIcon_1:14:14|t " .. L.WISH_TAG .. "|r") end
     if db.wishNotice and not f.fake then
         ns.PlayWinSound(db.wishSound)
         print("|cffffd100BonusRoll Plus|r: " .. string.format(L.WISH_MSG, f.link or f.itemName or "?"))
@@ -1869,7 +1881,7 @@ local function OnCancelRoll(rollID)
                 local wait = math.max(1, (f.deadline or 0) - GetTime())
                 local token = f.token
                 C_Timer.After(wait, function()
-                    if f.token == token and not f.closingSoon then Release(f) end
+                    if not f.closingSoon then CloseWhenLeft(f, token) end
                 end)
             else
                 Release(f)
@@ -2061,7 +2073,7 @@ local function TooltipLevel(tip, data)
     tip.brpData = data
     local added
     if ns.IsWished(ItemID(link)) then
-        tip:AddLine("|cffffd100★ " .. L.WISH_TIP .. "|r")
+        tip:AddLine("|cffffd100|TInterface\\TargetingFrame\\UI-RaidTargetingIcon_1:14:14|t " .. L.WISH_TIP .. "|r")
         added = true
     end
     if db.tipDelta then
@@ -2385,7 +2397,7 @@ local function Slash(msg)
             for wid in pairs(db.wishlist or {}) do
                 n = n + 1
                 local name, link = (C_Item and C_Item.GetItemInfo or GetItemInfo)(wid)
-                print("|cffffd100BonusRoll Plus|r: ★ " .. (link or name or ("item:" .. wid)))
+                print("|cffffd100BonusRoll Plus|r: |TInterface\\TargetingFrame\\UI-RaidTargetingIcon_1:14:14|t " .. (link or name or ("item:" .. wid)))
             end
             print("|cffffd100BonusRoll Plus|r: " .. string.format(L.WISH_LIST, n))
         end
